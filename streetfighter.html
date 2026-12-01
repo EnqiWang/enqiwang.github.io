@@ -26,17 +26,17 @@
     <section class="section fighter-section">
       <div class="project-tag">FPGA Hardware Design &middot; EE 354</div>
       <h1 class="section-title">FPGA Street Fighter</h1>
-      <p class="subtitle">A fighting game built in Verilog</p>
+      <p class="subtitle">Verilog, Vivado, Python/Pillow, Icarus Verilog</p>
       <div class="underline"></div>
       <div class="ownership-layout">
         <figure class="fighter-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/UaP8GK_jHDk" title="FPGA Street Fighter gameplay demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/UaP8GK_jHDk?si=qerYUSou5V-u33kS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <figcaption>FPGA Street Fighter gameplay<br><a href="https://youtu.be/UaP8GK_jHDk" target="_blank" rel="noopener noreferrer">YouTube</a> &middot; <a href="https://github.com/EnqiWang/EE354-FPGA_StreetFighter" target="_blank" rel="noopener noreferrer">GitHub repository</a></figcaption>
         </figure>
         <div class="fighter-copy ownership-copy">
           <h2>Project Overview</h2>
-          <p>I built this Street Fighter-inspired game for EE 354 on the Nexys A7 FPGA. It has a CPU opponent, punches, jump kicks, combos, and an animated beach stage.</p>
-          <p>I wrote the Verilog for the controls, combat, animation, and 640 &times; 480 VGA output. I also wrote the sprite-conversion scripts and testbenches.</p>
+          <p>I built this Street Fighter-inspired game on the Nexys A7 board for EE 354. It has a computer-controlled opponent, punches, jump kicks, combos, and an animated beach stage.</p>
+          <p>I wrote the controls, combat, animation, and 640 &times; 480 VGA output, along with the sprite-conversion scripts and tests.</p>
           <p class="project-tools"><strong>Tools:</strong> Verilog, Vivado, Python/Pillow, Icarus Verilog</p>
         </div>
       </div>
@@ -50,6 +50,13 @@
         <li><h3>Sprites &amp; scenery</h3><p>Used Python to turn 16 sprite poses into a shared 4-bit ROM. Matched VGA timing to the memory reads and drew the moving clouds and water directly in Verilog.</p></li>
         <li><h3>Testing &amp; Vivado setup</h3><p>Wrote testbenches for controls, attacks, movement, and graphics. Added Tcl scripts to load the sources in Vivado and generate timing and resource reports.</p></li>
       </ol>
+    </section>
+
+    <section id="background" class="process-section fighter-section technical-section">
+      <h2 class="gallery-title">Background</h2>
+      <p>An <strong>FPGA (field-programmable gate array)</strong> is a chip you can configure into custom digital circuits. I used Verilog, a hardware description language, to define circuits for the controls, game rules, and graphics.</p>
+      <p><strong>Why an FPGA instead of an emulator or game engine?</strong> The goal was to build a dedicated game machine. An emulator recreates an existing machine so its software can run, while a game engine provides software systems for building games. Here, the controls, combat rules, sprite reads, and VGA output are custom circuits on the chip.</p>
+      <p>Those circuits work in parallel, with display timing tied directly to the board clock. The game runs without an operating system or a software game loop, and the board generates the monitor signal itself. That makes the FPGA a good fit for this small, self-contained arcade design: I can control the path from a button press to the pixels on screen.</p>
     </section>
 
     <section id="design" class="process-section fighter-section technical-section">

@@ -1,14 +1,14 @@
 .fighter-section { scroll-margin-top: 100px; }
 .fighter-section h2, .fighter-section h3 { color: #6f3d67; }
 .fighter-copy p { margin-bottom: 16px; line-height: 1.75; }
-.ownership-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.ownership-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
 .ownership-layout > * { min-width: 0; }
 .ownership-copy h2 { margin-bottom: 14px; font-size: 1.4rem; }
 .ownership-copy .process-list { margin: 0 0 16px; padding-left: 20px; font-size: .94rem; }
 .ownership-copy .fighter-links { justify-content: flex-start; margin-top: 16px; }
 .project-tools { font-size: .9rem; color: var(--muted); }
 .fighter-video { position: sticky; top: 105px; margin: 0; }
-.fighter-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+.fighter-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
 .fighter-video figcaption { margin-top: 12px; color: var(--muted); text-align: center; font-size: .9rem; line-height: 1.8; }
 .fighter-video figcaption a, .fighter-links a { color: #0066cc; text-decoration: underline; text-underline-offset: 3px; }
 .fighter-video figcaption a:hover, .fighter-links a:hover { color: #004999; }
