@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A Street Fighter-inspired FPGA game I built in Verilog for EE 354, with VGA graphics, animated sprites, and a CPU opponent." />
+  <title>FPGA Street Fighter | Enqi Wang</title>
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/streetfighter.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html#home" class="brand">ENQI WANG<small>PORTFOLIO</small></a>
+      <nav aria-label="Primary">
+        <a href="index.html#home">HOME</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section fighter-section">
+      <div class="project-tag">FPGA Hardware Design &middot; EE 354</div>
+      <h1 class="section-title">FPGA Street Fighter</h1>
+      <p class="subtitle">A fighting game built in Verilog</p>
+      <div class="underline"></div>
+      <div class="ownership-layout">
+        <figure class="fighter-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/UaP8GK_jHDk" title="FPGA Street Fighter gameplay demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <figcaption>FPGA Street Fighter gameplay<br><a href="https://youtu.be/UaP8GK_jHDk" target="_blank" rel="noopener noreferrer">YouTube</a> &middot; <a href="https://github.com/EnqiWang/EE354-FPGA_StreetFighter" target="_blank" rel="noopener noreferrer">GitHub repository</a></figcaption>
+        </figure>
+        <div class="fighter-copy ownership-copy">
+          <h2>Project Overview</h2>
+          <p>I built this Street Fighter-inspired game for EE 354 on the Nexys A7 FPGA. It has a CPU opponent, punches, jump kicks, combos, and an animated beach stage.</p>
+          <p>I wrote the Verilog for the controls, combat, animation, and 640 &times; 480 VGA output. I also wrote the sprite-conversion scripts and testbenches.</p>
+          <p class="project-tools"><strong>Tools:</strong> Verilog, Vivado, Python/Pillow, Icarus Verilog</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process-section fighter-section">
+      <h2 class="gallery-title">Ownership</h2>
+      <ol class="process-steps">
+        <li><h3>RTL &amp; VGA</h3><p>Split the design into four modules for controls, game logic, sprites, and drawing. Kept everything on the 100 MHz board clock and updated gameplay once per video frame.</p></li>
+        <li><h3>Controls &amp; combat</h3><p>Added button synchronization and debouncing so presses register once. Wrote CPU movement, hit detection, jumping, and the 12-frame double-tap combo.</p></li>
+        <li><h3>Sprites &amp; scenery</h3><p>Used Python to turn 16 sprite poses into a shared 4-bit ROM. Matched VGA timing to the memory reads and drew the moving clouds and water directly in Verilog.</p></li>
+        <li><h3>Testing &amp; Vivado setup</h3><p>Wrote testbenches for controls, attacks, movement, and graphics. Added Tcl scripts to load the sources in Vivado and generate timing and resource reports.</p></li>
+      </ol>
+    </section>
+
+    <section id="design" class="process-section fighter-section technical-section">
+      <h2 class="gallery-title">A. Design Description</h2>
+      <p>The goal was to build a playable fighting game in hardware on the Nexys A7-100T / Nexys 4 DDR. Verilog handles the button inputs, game rules, sprite animation, and VGA signal.</p>
+      <p>The player fights a CPU opponent using movement, jumps, punches, high-kick combos, and flying kicks. Distance and height checks determine hits, health counters track damage, and a knockout ends the match. Fighters automatically face each other after switching sides.</p>
+      <figure class="fighter-figure inline-preview">
+        <img src="icons_images/StreetFighter/crossover_motion.gif" alt="RTL animation showing the player jumping over the CPU and both fighters turning to face each other" width="640" height="368" loading="lazy" decoding="async">
+        <figcaption>Jump physics, crossover movement, and automatic facing.</figcaption>
+      </figure>
+      <div class="technical-table-wrap" tabindex="0" role="region" aria-label="Design modules">
+        <table class="technical-table">
+          <caption>Hardware architecture</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Responsibility</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>street_fighter_top.v</code></th><td>VGA timing, button synchronization and debouncing, and input-event capture.</td></tr>
+            <tr><th scope="row"><code>street_fighter_core.v</code></th><td>Match state, movement, CPU behavior, combat, health, and animation selection.</td></tr>
+            <tr><th scope="row"><code>fighter_sprites.v</code></th><td>Shared 16-pose sprite ROM, transparency, mirroring, and opponent recoloring.</td></tr>
+            <tr><th scope="row"><code>arena_video.v</code></th><td>Composites scenery, fighters, health bars, and text into 12-bit RGB.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One 100 MHz clock drives the system. A clock enable advances VGA pixels at 25 MHz, generating 640 &times; 480 video at approximately 59.5 frames per second. Gameplay advances during vertical blanking, and display signals are delayed one clock to match synchronous sprite-memory reads.</p>
+    </section>
+
+    <section id="state-machine" class="process-section fighter-section technical-section">
+      <h2 class="gallery-title">B. State Machine</h2>
+      <p>The main controller uses a two-bit register with three states: <strong>TITLE (00)</strong>, <strong>PLAY (01)</strong>, and <strong>RESULT (10)</strong>. Reset has highest priority, followed by Start/restart, then normal state processing.</p>
+      <figure class="state-diagram">
+        <svg viewBox="0 0 840 310" role="img" aria-labelledby="fsm-title fsm-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="fsm-title">Street Fighter main state machine</title>
+          <desc id="fsm-desc">Reset from any state enters Title. Start enters Play from Title or Result, and restarts Play. A lethal hit in Play enters Result. Without a transition condition, each state holds. The transition table below includes every condition and priority.</desc>
+          <defs><marker id="fsm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f3d67"/></marker></defs>
+          <g fill="none" stroke="#6f3d67" stroke-width="2.5" marker-end="url(#fsm-arrow)">
+            <path d="M140 56 V115"/>
+            <path d="M230 150 H330"/>
+            <path d="M510 150 H610"/>
+            <path d="M700 185 V250 H420 V185"/>
+            <path d="M385 115 V72 H455 V115"/>
+          </g>
+          <g fill="#f6efff" stroke="#6f3d67" stroke-width="2">
+            <rect x="50" y="115" width="180" height="70" rx="18"/>
+            <rect x="330" y="115" width="180" height="70" rx="18"/>
+            <rect x="610" y="115" width="180" height="70" rx="18"/>
+          </g>
+          <g text-anchor="middle" fill="#4a3a52" font-family="system-ui, sans-serif" font-size="16">
+            <text x="140" y="35">Reset from any state</text>
+            <text x="280" y="137">Start</text>
+            <text x="560" y="137">Lethal hit</text>
+            <text x="420" y="57">Start / restart</text>
+            <text x="560" y="277">Start / new match</text>
+            <text x="140" y="145" font-weight="800">TITLE</text><text x="140" y="168">00</text>
+            <text x="420" y="145" font-weight="800">PLAY</text><text x="420" y="168">01</text>
+            <text x="700" y="145" font-weight="800">RESULT</text><text x="700" y="168">10</text>
+          </g>
+        </svg>
+        <figcaption>Each state holds when no transition applies. Reset overrides every other condition.</figcaption>
+      </figure>
+      <div class="stage-previews">
+        <figure class="fighter-figure">
+          <img src="icons_images/StreetFighter/title_stage.gif" alt="Animated RTL preview of the title screen with idle fighters and moving scenery" width="160" height="120" loading="lazy" decoding="async">
+          <figcaption><strong>TITLE</strong>Wait for Start</figcaption>
+        </figure>
+        <figure class="fighter-figure">
+          <img src="icons_images/StreetFighter/play_stage.gif" alt="Animated RTL preview of combat with punches, a high kick, and changing health" width="160" height="120" loading="lazy" decoding="async">
+          <figcaption><strong>PLAY</strong>Update combat &amp; health</figcaption>
+        </figure>
+        <figure class="fighter-figure">
+          <img src="icons_images/StreetFighter/result_stage.gif" alt="Animated RTL preview of the result screen with victory and defeat poses and moving scenery" width="160" height="120" loading="lazy" decoding="async">
+          <figcaption><strong>RESULT</strong>Show the outcome</figcaption>
+        </figure>
+      </div>
+      <p><strong>Timing:</strong> Start is a captured Down-button press consumed on <code>frame_tick</code>. Ordinary transitions occur only on that tick. Reset is processed on the system clock.</p>
+      <div class="state-descriptions">
+        <h3>TITLE &mdash; initialize and wait</h3>
+        <p>Reset initializes both fighters to 100 health, places the player at x = 120 and the CPU at x = 480, and clears attack and combo state. The title remains until Down is pressed; movement and attack inputs do not start a match. Background animation continues.</p>
+        <h3>PLAY &mdash; run the match</h3>
+        <p>Frame updates process movement, jump physics, CPU pursuit, attack timers, and damage. A lethal hit enters RESULT and clears active attacks and queued combos. Down immediately initializes a new match while remaining in PLAY, taking priority over combat on that update.</p>
+        <h3>RESULT &mdash; show the outcome</h3>
+        <p>Combat and movement stop. Final health values select You Win, You Lose, or Double KO and the corresponding fighter poses. Scenery continues animating. Down starts a new match; SW0 returns to TITLE.</p>
+      </div>
+      <div class="technical-table-wrap" tabindex="0" role="region" aria-label="Complete state transitions">
+        <table class="technical-table">
+          <caption>Complete transition rules, in priority order</caption>
+          <thead><tr><th scope="col">Current state</th><th scope="col">Condition</th><th scope="col">Next state / action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Any</th><td>Reset asserted</td><td>TITLE; initialize match and reset scenery.</td></tr>
+            <tr><th scope="row">Any</th><td>No reset; frame tick and Start</td><td>PLAY; initialize a new match, preserving scenery motion.</td></tr>
+            <tr><th scope="row">Any</th><td>No reset; no frame tick</td><td>Hold main state.</td></tr>
+            <tr><th scope="row">TITLE</th><td>Frame tick; no Start</td><td>Remain in TITLE.</td></tr>
+            <tr><th scope="row">PLAY</th><td>Frame tick; no Start; lethal hit</td><td>RESULT; stop active attacks and clear combo state.</td></tr>
+            <tr><th scope="row">PLAY</th><td>Frame tick; no Start; no lethal hit</td><td>Remain in PLAY; update gameplay.</td></tr>
+            <tr><th scope="row">RESULT</th><td>Frame tick; no Start</td><td>Remain in RESULT.</td></tr>
+            <tr><th scope="row">Unused (11)</th><td>Frame tick; no Start</td><td>Recover to TITLE.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A hit is lethal when <code>player_hit &amp;&amp; enemy_hp &lt;= player_damage</code> or <code>enemy_hit &amp;&amp; player_hp &lt;= 10</code>. Health saturates at zero to prevent unsigned underflow. Simultaneous lethal hits produce Double KO.</p>
+      <p>Jumping and attacking use separate registers and counters within PLAY, rather than additional main states. These track attack type, recovery, the 12-frame combo window, jump height, and the one-aerial-attack-per-jump limit.</p>
+    </section>
+
+    <section id="interface" class="process-section fighter-section technical-section">
+      <h2 class="gallery-title">C. User Interface</h2>
+      <div class="board-guide">
+      <figure class="board-photo">
+        <svg viewBox="160 190 960 850" role="img" aria-labelledby="board-title board-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="board-title">Nexys A7 button locations</title>
+          <desc id="board-desc">The board photo marks Up as 1, Left as 2, Center as 3, Right as 4, Down as 5, and the rightmost switch SW0 as 6.</desc>
+          <image href="icons_images/StreetFighter/NexysA7.png" width="1280" height="1280"/>
+          <g fill="none" stroke="#00e5ff" stroke-width="5">
+            <circle cx="862" cy="665" r="25"/><circle cx="802" cy="730" r="25"/>
+            <circle cx="866" cy="730" r="25"/><circle cx="930" cy="730" r="25"/>
+            <circle cx="866" cy="790" r="25"/><circle cx="1016" cy="965" r="29"/>
+          </g>
+          <g font-family="system-ui, sans-serif" font-size="29" font-weight="800" fill="#00e5ff" stroke="#162c35" stroke-width="4" paint-order="stroke" text-anchor="middle">
+            <text x="862" y="626">1</text><text x="762" y="740">2</text>
+            <text x="866" y="740">3</text><text x="972" y="740">4</text>
+            <text x="866" y="849">5</text><text x="1070" y="975">6</text>
+          </g>
+        </svg>
+        <figcaption>Nexys A7 &mdash; gameplay buttons and reset switch marked in blue.</figcaption>
+      </figure>
+      <div class="board-instructions">
+        <h3>Button controls</h3>
+        <ol>
+          <li><strong>Up:</strong> Jump</li>
+          <li><strong>Left:</strong> Move left</li>
+          <li><strong>Center:</strong> Punch / flying kick</li>
+          <li><strong>Right:</strong> Move right</li>
+          <li><strong>Down:</strong> Start / restart</li>
+          <li><strong>SW0:</strong> Reset to title</li>
+        </ol>
+        <p>Double-tap Center for the high-kick combo.</p>
+      </div>
+      </div>
+      <div class="technical-table-wrap" tabindex="0" role="region" aria-label="Hardware inputs and outputs">
+        <table class="technical-table">
+          <caption>Board inputs and display outputs</caption>
+          <thead><tr><th scope="col">Signal / control</th><th scope="col">Function</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CLK100MHZ</th><td>100 MHz system clock.</td></tr>
+            <tr><th scope="row">BTNL / BTNR</th><td>Walk left/right and steer in the air.</td></tr>
+            <tr><th scope="row">BTNU</th><td>Jump on a fresh press; holding does not repeat jumps.</td></tr>
+            <tr><th scope="row">BTNC</th><td>Punch on the ground or flying kick in the air.</td></tr>
+            <tr><th scope="row">BTNC twice</th><td>Queue a high kick after the punch when the second press arrives within 12 frames.</td></tr>
+            <tr><th scope="row">BTND</th><td>Start or immediately restart a match.</td></tr>
+            <tr><th scope="row">SW0</th><td>Active-high reset to TITLE, including scenery reset.</td></tr>
+            <tr><th scope="row">VGA_R / G / B</th><td>Four bits per channel for 12-bit RGB pixel output.</td></tr>
+            <tr><th scope="row">VGA_HS / VGA_VS</th><td>Horizontal and vertical display synchronization.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Buttons use two-stage synchronization and a 5 ms debounce filter. Start, jump, and attack events are retained until the next frame update. The VGA display shows health, hit feedback, controls, and match results. Seven-segment displays, LCD, and audio outputs are not used.</p>
+    </section>
+
+    <section id="testing" class="process-section fighter-section technical-section">
+      <h2 class="gallery-title">D. Testing Methodology</h2>
+      <p>I tested each part with Verilog testbenches that apply inputs and check the results. The tests inspect game registers for movement and damage, and pixel values for graphics.</p>
+      <div class="technical-table-wrap" tabindex="0" role="region" aria-label="Verification coverage">
+        <table class="technical-table">
+          <caption>Functional and graphics coverage</caption>
+          <thead><tr><th scope="col">Testbench</th><th scope="col">Checks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>controls_tb.v</code></th><td>Button mapping, input conditioning, movement, jump apex and landing, evasion, knockout, and restart.</td></tr>
+            <tr><th scope="row"><code>attacks_tb.v</code></th><td>Damage, combo timing, attack ranges and misses, air steering, aerial limits, landing cancellation, and health saturation.</td></tr>
+            <tr><th scope="row"><code>crossover_tb.v</code></th><td>Crossovers in both directions, automatic facing, sprite mirroring, collisions, CPU pursuit, and stage edges.</td></tr>
+            <tr><th scope="row"><code>arena_preview_tb.v</code></th><td>Sprite visibility, health bars, hit flashes, video blanking, and title/combat/result scenes.</td></tr>
+            <tr><th scope="row"><code>background_tb.v</code></th><td>Frame-based animation, wrapping, water and shoreline motion, and HUD stability through animation phases.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Some tests set positions, health, or frame ticks directly to check edge cases without playing a full match. The controls test uses a shorter debounce interval to speed up simulation. I also rendered frames from the RTL to check sprites, colors, and alignment.</p>
+      <p>Board checks cover the buttons, VGA display, a full match, and restarting. Vivado timing reports are checked separately from simulation.</p>
+      <div class="fighter-gallery">
+        <figure class="fighter-figure">
+          <img src="icons_images/StreetFighter/crossover_motion.gif" alt="RTL animation of the player jumping over the CPU and changing facing direction" width="640" height="368" loading="lazy" decoding="async">
+          <figcaption>Jump physics &amp; automatic facing</figcaption>
+        </figure>
+        <figure class="fighter-figure">
+          <img src="icons_images/StreetFighter/ocean_motion.gif" alt="RTL animation of drifting clouds, ocean ripples, and shoreline foam" width="640" height="368" loading="lazy" decoding="async">
+          <figcaption>Procedural ocean &amp; cloud animation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+   
+    <p class="fighter-footer">&copy; 2026 Enqi Wang. All rights reserved.</p>
+  </main>
+</body>
+
+</html>
