@@ -44,7 +44,13 @@
 
   function open(source) {
     originalFocus = source;
-    preview.src = source.currentSrc || source.src;
+    const fullSize = new URL(source.currentSrc || source.src);
+    if (fullSize.pathname.includes('/icons_images/optimized/')) {
+      fullSize.pathname = fullSize.pathname
+        .replace('/icons_images/optimized/', '/icons_images/')
+        .replace(/\.(?:jpg|png)$/i, '');
+    }
+    preview.src = fullSize.href;
     preview.alt = source.alt;
     dialog.querySelector('.image-viewer-caption').textContent = source.alt || '';
     reset();

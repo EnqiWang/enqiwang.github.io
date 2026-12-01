@@ -1,0 +1,290 @@
+﻿[
+    {
+        "source":  "icons_images/SPCP26_EnqiWang_0518.jpg",
+        "optimized":  "icons_images/optimized/SPCP26_EnqiWang_0518.jpg.jpg",
+        "width":  1440,
+        "height":  1440,
+        "before":  1290510,
+        "after":  198004
+    },
+    {
+        "source":  "icons_images/3d4e/3d4e.jpg",
+        "optimized":  "icons_images/optimized/3d4e/3d4e.jpg.jpg",
+        "width":  1440,
+        "height":  655,
+        "before":  301293,
+        "after":  170448
+    },
+    {
+        "source":  "icons_images/Airmouse/Actual_3D_Prints.jpg",
+        "optimized":  "icons_images/optimized/Airmouse/Actual_3D_Prints.jpg.jpg",
+        "width":  1081,
+        "height":  1440,
+        "before":  4099395,
+        "after":  282015
+    },
+    {
+        "source":  "icons_images/Airmouse/Breadboard.jpg",
+        "optimized":  "icons_images/optimized/Airmouse/Breadboard.jpg.jpg",
+        "width":  1440,
+        "height":  866,
+        "before":  1913458,
+        "after":  195968
+    },
+    {
+        "source":  "icons_images/Airmouse/Sketch.png",
+        "optimized":  "icons_images/optimized/Airmouse/Sketch.png.jpg",
+        "width":  1350,
+        "height":  1273,
+        "before":  294929,
+        "after":  119981
+    },
+    {
+        "source":  "icons_images/Controller/Controller0.png",
+        "optimized":  "icons_images/optimized/Controller/Controller0.png.jpg",
+        "width":  1068,
+        "height":  1087,
+        "before":  290604,
+        "after":  167989
+    },
+    {
+        "source":  "icons_images/Controller/Controller3.png",
+        "optimized":  "icons_images/optimized/Controller/Controller3.png.jpg",
+        "width":  1178,
+        "height":  1440,
+        "before":  1016465,
+        "after":  283106
+    },
+    {
+        "source":  "icons_images/Controller/Controller4.png",
+        "optimized":  "icons_images/optimized/Controller/Controller4.png.jpg",
+        "width":  1022,
+        "height":  1381,
+        "before":  2260407,
+        "after":  303545
+    },
+    {
+        "source":  "icons_images/Controller/Controller6.jpg",
+        "optimized":  "icons_images/optimized/Controller/Controller6.jpg.jpg",
+        "width":  1440,
+        "height":  810,
+        "before":  262480,
+        "after":  204447
+    },
+    {
+        "source":  "icons_images/Controller/Controller7.png",
+        "optimized":  "icons_images/optimized/Controller/Controller7.png.jpg",
+        "width":  1410,
+        "height":  1440,
+        "before":  3371446,
+        "after":  333267
+    },
+    {
+        "source":  "icons_images/Controller/Controller_Design_Process.png",
+        "optimized":  "icons_images/optimized/Controller/Controller_Design_Process.png.jpg",
+        "width":  1440,
+        "height":  810,
+        "before":  2582347,
+        "after":  278335
+    },
+    {
+        "source":  "icons_images/Controller/measurements.png",
+        "optimized":  "icons_images/optimized/Controller/measurements.png.jpg",
+        "width":  705,
+        "height":  977,
+        "before":  852440,
+        "after":  154711
+    },
+    {
+        "source":  "icons_images/Electronics Component/.png",
+        "optimized":  "icons_images/optimized/Electronics Component/.png.png",
+        "width":  400,
+        "height":  400,
+        "before":  389525,
+        "after":  297726
+    },
+    {
+        "source":  "icons_images/Electronics Component/B3F-4055Button.png",
+        "optimized":  "icons_images/optimized/Electronics Component/B3F-4055Button.png.png",
+        "width":  400,
+        "height":  400,
+        "before":  402395,
+        "after":  174049
+    },
+    {
+        "source":  "icons_images/Electronics Component/MCU-30pin ESP32.png",
+        "optimized":  "icons_images/optimized/Electronics Component/MCU-30pin ESP32.png.png",
+        "width":  400,
+        "height":  400,
+        "before":  2317872,
+        "after":  179019
+    },
+    {
+        "source":  "icons_images/Guitar/Guitar2.png",
+        "optimized":  "icons_images/optimized/Guitar/Guitar2.png.jpg",
+        "width":  1177,
+        "height":  1337,
+        "before":  362944,
+        "after":  126713
+    },
+    {
+        "source":  "icons_images/Kapture/bathroom.png",
+        "optimized":  "icons_images/optimized/Kapture/bathroom.png.jpg",
+        "width":  1440,
+        "height":  770,
+        "before":  1950546,
+        "after":  186201
+    },
+    {
+        "source":  "icons_images/Kapture/bulletin.png",
+        "optimized":  "icons_images/optimized/Kapture/bulletin.png.jpg",
+        "width":  1193,
+        "height":  770,
+        "before":  1062509,
+        "after":  153776
+    },
+    {
+        "source":  "icons_images/Kapture/Kapture the snake of 88\u0027.png",
+        "optimized":  "icons_images/optimized/Kapture/Kapture the snake of 88\u0027.png.jpg",
+        "width":  1440,
+        "height":  810,
+        "before":  420078,
+        "after":  147081
+    },
+    {
+        "source":  "icons_images/Kapture/kitchen.png",
+        "optimized":  "icons_images/optimized/Kapture/kitchen.png.jpg",
+        "width":  1372,
+        "height":  766,
+        "before":  1266871,
+        "after":  133673
+    },
+    {
+        "source":  "icons_images/Kapture/map.png",
+        "optimized":  "icons_images/optimized/Kapture/map.png.jpg",
+        "width":  1066,
+        "height":  871,
+        "before":  1431500,
+        "after":  202847
+    },
+    {
+        "source":  "icons_images/Kapture/News.png",
+        "optimized":  "icons_images/optimized/Kapture/News.png.jpg",
+        "width":  1080,
+        "height":  1350,
+        "before":  1990061,
+        "after":  457029
+    },
+    {
+        "source":  "icons_images/Kapture/postcard.png",
+        "optimized":  "icons_images/optimized/Kapture/postcard.png.jpg",
+        "width":  1440,
+        "height":  1041,
+        "before":  2668453,
+        "after":  187321
+    },
+    {
+        "source":  "icons_images/Kapture/Posters.png",
+        "optimized":  "icons_images/optimized/Kapture/Posters.png.jpg",
+        "width":  1185,
+        "height":  621,
+        "before":  458989,
+        "after":  141661
+    },
+    {
+        "source":  "icons_images/Kapture/Process1.png",
+        "optimized":  "icons_images/optimized/Kapture/Process1.png.jpg",
+        "width":  892,
+        "height":  473,
+        "before":  335320,
+        "after":  61309
+    },
+    {
+        "source":  "icons_images/Kapture/room2.png",
+        "optimized":  "icons_images/optimized/Kapture/room2.png.jpg",
+        "width":  1440,
+        "height":  763,
+        "before":  1877285,
+        "after":  172003
+    },
+    {
+        "source":  "icons_images/Kapture/voting.jpg",
+        "optimized":  "icons_images/optimized/Kapture/voting.jpg.jpg",
+        "width":  1440,
+        "height":  900,
+        "before":  411907,
+        "after":  238170
+    },
+    {
+        "source":  "icons_images/StreetFighter/NexysA7.png",
+        "optimized":  "icons_images/optimized/StreetFighter/NexysA7.png.png",
+        "width":  800,
+        "height":  800,
+        "before":  1548036,
+        "after":  790937
+    },
+    {
+        "source":  "icons_images/teritoria/A18611B8-E2B0-41B2-AB0E-D8F925647356.jpg",
+        "optimized":  "icons_images/optimized/teritoria/A18611B8-E2B0-41B2-AB0E-D8F925647356.jpg.jpg",
+        "width":  1349,
+        "height":  1350,
+        "before":  307883,
+        "after":  89570
+    },
+    {
+        "source":  "icons_images/teritoria/lava obisidian texture.png",
+        "optimized":  "icons_images/optimized/teritoria/lava obisidian texture.png.jpg",
+        "width":  1181,
+        "height":  583,
+        "before":  583739,
+        "after":  107542
+    },
+    {
+        "source":  "icons_images/teritoria/lava.png",
+        "optimized":  "icons_images/optimized/teritoria/lava.png.jpg",
+        "width":  1440,
+        "height":  794,
+        "before":  2315160,
+        "after":  242492
+    },
+    {
+        "source":  "icons_images/teritoria/summer biome.png",
+        "optimized":  "icons_images/optimized/teritoria/summer biome.png.jpg",
+        "width":  1440,
+        "height":  752,
+        "before":  2417384,
+        "after":  138894
+    },
+    {
+        "source":  "icons_images/teritoria/weapon.png",
+        "optimized":  "icons_images/optimized/teritoria/weapon.png.jpg",
+        "width":  897,
+        "height":  663,
+        "before":  690957,
+        "after":  71006
+    },
+    {
+        "source":  "icons_images/teritoria/winter biome.png",
+        "optimized":  "icons_images/optimized/teritoria/winter biome.png.jpg",
+        "width":  1370,
+        "height":  870,
+        "before":  1662367,
+        "after":  195572
+    },
+    {
+        "source":  "icons_images/teritoria/winter biome2.png",
+        "optimized":  "icons_images/optimized/teritoria/winter biome2.png.jpg",
+        "width":  1440,
+        "height":  751,
+        "before":  1704841,
+        "after":  162868
+    },
+    {
+        "source":  "icons_images/teritoria/world view.png",
+        "optimized":  "icons_images/optimized/teritoria/world view.png.jpg",
+        "width":  1216,
+        "height":  651,
+        "before":  794787,
+        "after":  104748
+    }
+]
