@@ -12,7 +12,7 @@
       margin: 26px auto 0;
     }
 
-    .airmouse-section h2 { color: #6f3d67; }
+    .airmouse-section h2 { color: var(--tone-6f3d67); }
 
     .airmouse-copy p { margin-bottom: 16px; }
 
@@ -33,11 +33,11 @@
       font-weight: 800;
       letter-spacing: .07em;
       text-transform: uppercase;
-      background: rgba(255, 111, 174, .12);
-      color: #6f3d67;
+      background: rgba(var(--tone-ff6fae-rgb), .12);
+      color: var(--tone-6f3d67);
     }
 
-    .step-status.planned { background: rgba(111, 94, 121, .12); }
+    .step-status.planned { background: rgba(var(--tone-6f5e79-rgb), .12); }
 
     .step-copy { max-width: 850px; margin: 0 auto; }
     .step-copy p { margin: 0 0 16px; line-height: 1.8; }
@@ -52,7 +52,7 @@
     .component-gallery figcaption {
       min-height: 44px;
       margin-bottom: 12px;
-      color: #6f3d67;
+      color: var(--tone-6f3d67);
       font-size: .88rem;
       font-weight: 700;
       line-height: 1.4;
@@ -138,13 +138,13 @@
       align-items: center;
       gap: 8px;
       text-align: center;
-      border: 2px dashed rgba(111, 61, 103, .28);
+      border: 2px dashed rgba(var(--tone-6f3d67-rgb), .28);
       border-radius: 20px;
-      background: rgba(246, 239, 255, .65);
+      background: rgba(var(--tone-f6efff-rgb), .65);
       color: var(--muted);
     }
 
-    .media-placeholder strong { color: #6f3d67; font-size: 1.05rem; }
+    .media-placeholder strong { color: var(--tone-6f3d67); font-size: 1.05rem; }
 
     .airmouse-section { scroll-margin-top: 100px; }
     #bom a { text-decoration: underline; text-underline-offset: 3px; }
@@ -153,16 +153,17 @@
       max-height: 350px;
       overflow: auto;
       padding: 20px;
-      border: 1px solid #ddd2e6;
+      border: 1px solid var(--tone-ddd2e6);
       border-radius: 14px;
       background: #fff;
-      color: #302638;
+      color: var(--tone-302638);
       font: 13px/1.65 Consolas, "Courier New", monospace;
       white-space: pre;
       tab-size: 2;
     }
 
   </style>
+  <script src="js/palette.js"></script>
 </head>
 
 <body>

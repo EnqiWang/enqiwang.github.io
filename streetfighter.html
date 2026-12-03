@@ -8,6 +8,7 @@
   <title>FPGA Street Fighter | Enqi Wang</title>
   <link rel="stylesheet" href="css/project.css">
   <link rel="stylesheet" href="css/streetfighter.css">
+  <script src="js/palette.js"></script>
 </head>
 
 <body>
@@ -89,20 +90,20 @@
         <svg viewBox="0 0 840 310" role="img" aria-labelledby="fsm-title fsm-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="fsm-title">Street Fighter main state machine</title>
           <desc id="fsm-desc">Reset from any state enters Title. Start enters Play from Title or Result, and restarts Play. A lethal hit in Play enters Result. Without a transition condition, each state holds. The transition table below includes every condition and priority.</desc>
-          <defs><marker id="fsm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f3d67"/></marker></defs>
-          <g fill="none" stroke="#6f3d67" stroke-width="2.5" marker-end="url(#fsm-arrow)">
+          <defs><marker id="fsm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--tone-6f3d67)"/></marker></defs>
+          <g fill="none" stroke="var(--tone-6f3d67)" stroke-width="2.5" marker-end="url(#fsm-arrow)">
             <path d="M140 56 V115"/>
             <path d="M230 150 H330"/>
             <path d="M510 150 H610"/>
             <path d="M700 185 V250 H420 V185"/>
             <path d="M385 115 V72 H455 V115"/>
           </g>
-          <g fill="#f6efff" stroke="#6f3d67" stroke-width="2">
+          <g fill="var(--tone-f6efff)" stroke="var(--tone-6f3d67)" stroke-width="2">
             <rect x="50" y="115" width="180" height="70" rx="18"/>
             <rect x="330" y="115" width="180" height="70" rx="18"/>
             <rect x="610" y="115" width="180" height="70" rx="18"/>
           </g>
-          <g text-anchor="middle" fill="#4a3a52" font-family="system-ui, sans-serif" font-size="16">
+          <g text-anchor="middle" fill="var(--tone-4a3a52)" font-family="system-ui, sans-serif" font-size="16">
             <text x="140" y="35">Reset from any state</text>
             <text x="280" y="137">Start</text>
             <text x="560" y="137">Lethal hit</text>

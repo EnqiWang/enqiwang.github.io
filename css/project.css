@@ -1,23 +1,25 @@
+@import url("palette.css");
+
 @import url("bom.css");
 
 /* this is controller code css */
 :root {
-  --pink: #ff6fae;
-  --pink-strong: #ff4f9a;
-  --pink-soft: #ffd6e8;
-  --lavender: #f6efff;
-  --lavender-2: #efe7ff;
+  --pink: var(--tone-ff6fae);
+  --pink-strong: var(--tone-ff4f9a);
+  --pink-soft: var(--tone-ffd6e8);
+  --lavender: var(--tone-f6efff);
+  --lavender-2: var(--tone-efe7ff);
 
-  --bg: #faf7ff;
-  --bg-2: #f5efff;
+  --bg: var(--tone-faf7ff);
+  --bg-2: var(--tone-f5efff);
 
-  --text: #4a3a52;
-  --muted: #6f5e79;
+  --text: var(--tone-4a3a52);
+  --muted: var(--tone-6f5e79);
 
   --card: #ffffff;
-  --line: rgba(214, 107, 232, 0.16);
+  --line: rgba(var(--tone-d66be8-rgb), 0.16);
 
-  --shadow: 0 18px 44px rgba(167, 97, 207, 0.14);
+  --shadow: 0 18px 44px rgba(var(--tone-a761cf-rgb), 0.14);
 }
 
 * {
@@ -36,9 +38,9 @@ body {
   min-height: 100vh;
   padding-top: 78px;
   background:
-    radial-gradient(circle at top left, rgba(255, 111, 174, 0.16), transparent 28%),
-    radial-gradient(circle at top right, rgba(185, 117, 255, 0.16), transparent 24%),
-    radial-gradient(circle at bottom left, rgba(255, 214, 232, 0.65), transparent 30%),
+    radial-gradient(circle at top left, rgba(var(--tone-ff6fae-rgb), 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(var(--tone-b975ff-rgb), 0.16), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(var(--tone-ffd6e8-rgb), 0.65), transparent 30%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
 
@@ -54,8 +56,8 @@ header {
   width: 100%;
   z-index: 1000;
   background: rgba(255, 255, 255, 0.74);
-  border-bottom: 1px solid rgba(214, 107, 232, 0.14);
-  box-shadow: 0 8px 26px rgba(167, 97, 207, 0.08);
+  border-bottom: 1px solid rgba(var(--tone-d66be8-rgb), 0.14);
+  box-shadow: 0 8px 26px rgba(var(--tone-a761cf-rgb), 0.08);
 
 }
 
@@ -79,14 +81,14 @@ header {
   text-transform: uppercase;
   font-weight: 900;
   letter-spacing: 0.14em;
-  color: #5d476a;
+  color: var(--tone-5d476a);
   white-space: nowrap;
 }
 
 .brand small {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
-  color: rgba(93, 71, 106, 0.68);
+  color: rgba(var(--tone-5d476a-rgb), 0.68);
   font-weight: 700;
 }
 
@@ -98,7 +100,7 @@ nav {
 }
 
 nav a {
-  color: rgba(93, 71, 106, 0.66);
+  color: rgba(var(--tone-5d476a-rgb), 0.66);
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -124,7 +126,7 @@ main {
 .gallery-section,
 .bom-section {
   background: rgba(255, 255, 255, 0.76);
-  border: 1px solid rgba(214, 107, 232, 0.12);
+  border: 1px solid rgba(var(--tone-d66be8-rgb), 0.12);
   padding: 28px;
   margin-bottom: 24px;
   box-shadow: var(--shadow);
@@ -137,7 +139,7 @@ main {
   font-size: clamp(2rem, 3.8vw, 3.4rem);
   line-height: 1.05;
   font-weight: 900;
-  color: #6f3d67;
+  color: var(--tone-6f3d67);
   margin-bottom: 10px;
   letter-spacing: -0.05em;
 }
@@ -155,9 +157,9 @@ main {
   height: 2px;
   background: linear-gradient(90deg,
       transparent 0%,
-      rgba(255, 111, 174, 0.52) 18%,
-      rgba(255, 111, 174, 0.92) 50%,
-      rgba(185, 117, 255, 0.82) 82%,
+      rgba(var(--tone-ff6fae-rgb), 0.52) 18%,
+      rgba(var(--tone-ff6fae-rgb), 0.92) 50%,
+      rgba(var(--tone-b975ff-rgb), 0.82) 82%,
       transparent 100%);
   margin: 0 auto 28px;
   border-radius: 999px;
@@ -193,7 +195,7 @@ main {
   margin: 0 auto 4px;
   position: relative;
   background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(214, 107, 232, 0.12);
+  border: 1px solid rgba(var(--tone-d66be8-rgb), 0.12);
   box-shadow: var(--shadow);
   border-radius: 22px;
   overflow: hidden;
@@ -239,7 +241,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 22px rgba(167, 97, 207, 0.16);
+  box-shadow: 0 10px 22px rgba(var(--tone-a761cf-rgb), 0.16);
 }
 
 .carousel-btn:hover {
@@ -292,7 +294,7 @@ main {
   max-width: 900px;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(214, 107, 232, 0.12);
+  border: 1px solid rgba(var(--tone-d66be8-rgb), 0.12);
   box-shadow: var(--shadow);
   border-radius: 24px;
   padding: 14px;
@@ -303,9 +305,9 @@ main {
   position: absolute;
   top: 18px;
   right: 18px;
-  background: rgba(255, 111, 174, 0.14);
+  background: rgba(var(--tone-ff6fae-rgb), 0.14);
   color: var(--pink-strong);
-  border: 1px solid rgba(255, 111, 174, 0.25);
+  border: 1px solid rgba(var(--tone-ff6fae-rgb), 0.25);
   border-radius: 999px;
   padding: 8px 12px;
   font-size: 0.82rem;
@@ -455,8 +457,8 @@ main {
   margin: 0 auto 18px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(255, 111, 174, 0.12);
-  border: 1px solid rgba(255, 111, 174, 0.18);
+  background: rgba(var(--tone-ff6fae-rgb), 0.12);
+  border: 1px solid rgba(var(--tone-ff6fae-rgb), 0.18);
   color: var(--pink-strong);
   font-size: 0.82rem;
   font-weight: 800;

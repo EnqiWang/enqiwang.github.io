@@ -1,0 +1,180 @@
+/* Original pink palette; blue changes hue only, preserving saturation, lightness and opacity. */
+:root {
+  color-scheme: light;
+  --tone-efe7ff: #efe7ff;
+  --tone-efe7ff-rgb: 239, 231, 255;
+  --tone-faf7ff: #faf7ff;
+  --tone-faf7ff-rgb: 250, 247, 255;
+  --tone-f5efff: #f5efff;
+  --tone-f5efff-rgb: 245, 239, 255;
+  --tone-d66be8: #d66be8;
+  --tone-d66be8-rgb: 214, 107, 232;
+  --tone-ff6fae: #ff6fae;
+  --tone-ff6fae-rgb: 255, 111, 174;
+  --tone-ff4f9a: #ff4f9a;
+  --tone-ff4f9a-rgb: 255, 79, 154;
+  --tone-ffd6e8: #ffd6e8;
+  --tone-ffd6e8-rgb: 255, 214, 232;
+  --tone-f6efff: #f6efff;
+  --tone-f6efff-rgb: 246, 239, 255;
+  --tone-6f5e79: #6f5e79;
+  --tone-6f5e79-rgb: 111, 94, 121;
+  --tone-5d476a: #5d476a;
+  --tone-5d476a-rgb: 93, 71, 106;
+  --tone-6f3d67: #6f3d67;
+  --tone-6f3d67-rgb: 111, 61, 103;
+  --tone-ff5ba5: #ff5ba5;
+  --tone-ff5ba5-rgb: 255, 91, 165;
+  --tone-ff7eb8: #ff7eb8;
+  --tone-ff7eb8-rgb: 255, 126, 184;
+  --tone-fff7fc: #fff7fc;
+  --tone-fff7fc-rgb: 255, 247, 252;
+  --tone-f2a8c7: #f2a8c7;
+  --tone-f2a8c7-rgb: 242, 168, 199;
+  --tone-fde8f1: #fde8f1;
+  --tone-fde8f1-rgb: 253, 232, 241;
+  --tone-fff9fc: #fff9fc;
+  --tone-fff9fc-rgb: 255, 249, 252;
+  --tone-f8d8e6: #f8d8e6;
+  --tone-f8d8e6-rgb: 248, 216, 230;
+  --tone-df7da8: #df7da8;
+  --tone-df7da8-rgb: 223, 125, 168;
+  --tone-a761cf: #a761cf;
+  --tone-a761cf-rgb: 167, 97, 207;
+  --tone-b975ff: #b975ff;
+  --tone-b975ff-rgb: 185, 117, 255;
+  --tone-d67ea5: #d67ea5;
+  --tone-d67ea5-rgb: 214, 126, 165;
+  --tone-8d53c4: #8d53c4;
+  --tone-8d53c4-rgb: 141, 83, 196;
+  --tone-84718e: #84718e;
+  --tone-84718e-rgb: 132, 113, 142;
+  --tone-32283b: #32283b;
+  --tone-32283b-rgb: 50, 40, 59;
+  --tone-51405e: #51405e;
+  --tone-51405e-rgb: 81, 64, 94;
+  --tone-ffadd0: #ffadd0;
+  --tone-ffadd0-rgb: 255, 173, 208;
+  --tone-eee2f5: #eee2f5;
+  --tone-eee2f5-rgb: 238, 226, 245;
+  --tone-c4b5cf: #c4b5cf;
+  --tone-c4b5cf-rgb: 196, 181, 207;
+  --tone-4a3a52: #4a3a52;
+  --tone-4a3a52-rgb: 74, 58, 82;
+  --tone-e6d7ef: #e6d7ef;
+  --tone-e6d7ef-rgb: 230, 215, 239;
+  --tone-ddd2e6: #ddd2e6;
+  --tone-ddd2e6-rgb: 221, 210, 230;
+  --tone-302638: #302638;
+  --tone-302638-rgb: 48, 38, 56;
+}
+
+:root:not([data-palette="pink"]) {
+  --tone-efe7ff: rgb(231, 244, 255);
+  --tone-efe7ff-rgb: 231, 244, 255;
+  --tone-faf7ff: rgb(247, 251, 255);
+  --tone-faf7ff-rgb: 247, 251, 255;
+  --tone-f5efff: rgb(239, 248, 255);
+  --tone-f5efff-rgb: 239, 248, 255;
+  --tone-d66be8: rgb(107, 176, 232);
+  --tone-d66be8-rgb: 107, 176, 232;
+  --tone-ff6fae: rgb(111, 190, 255);
+  --tone-ff6fae-rgb: 111, 190, 255;
+  --tone-ff4f9a: rgb(79, 176, 255);
+  --tone-ff4f9a-rgb: 79, 176, 255;
+  --tone-ffd6e8: rgb(214, 237, 255);
+  --tone-ffd6e8-rgb: 214, 237, 255;
+  --tone-f6efff: rgb(239, 248, 255);
+  --tone-f6efff-rgb: 239, 248, 255;
+  --tone-6f5e79: rgb(94, 109, 121);
+  --tone-6f5e79-rgb: 94, 109, 121;
+  --tone-5d476a: rgb(71, 90, 106);
+  --tone-5d476a-rgb: 71, 90, 106;
+  --tone-6f3d67: rgb(61, 89, 111);
+  --tone-6f3d67-rgb: 61, 89, 111;
+  --tone-ff5ba5: rgb(91, 181, 255);
+  --tone-ff5ba5-rgb: 91, 181, 255;
+  --tone-ff7eb8: rgb(126, 197, 255);
+  --tone-ff7eb8-rgb: 126, 197, 255;
+  --tone-fff7fc: rgb(247, 251, 255);
+  --tone-fff7fc-rgb: 247, 251, 255;
+  --tone-f2a8c7: rgb(168, 209, 242);
+  --tone-f2a8c7-rgb: 168, 209, 242;
+  --tone-fde8f1: rgb(232, 244, 253);
+  --tone-fde8f1-rgb: 232, 244, 253;
+  --tone-fff9fc: rgb(249, 252, 255);
+  --tone-fff9fc-rgb: 249, 252, 255;
+  --tone-f8d8e6: rgb(216, 234, 248);
+  --tone-f8d8e6-rgb: 216, 234, 248;
+  --tone-df7da8: rgb(125, 179, 223);
+  --tone-df7da8-rgb: 125, 179, 223;
+  --tone-a761cf: rgb(97, 157, 207);
+  --tone-a761cf-rgb: 97, 157, 207;
+  --tone-b975ff: rgb(117, 193, 255);
+  --tone-b975ff-rgb: 117, 193, 255;
+  --tone-d67ea5: rgb(126, 174, 214);
+  --tone-d67ea5-rgb: 126, 174, 214;
+  --tone-8d53c4: rgb(83, 145, 196);
+  --tone-8d53c4-rgb: 83, 145, 196;
+  --tone-84718e: rgb(113, 129, 142);
+  --tone-84718e-rgb: 113, 129, 142;
+  --tone-32283b: rgb(40, 50, 59);
+  --tone-32283b-rgb: 40, 50, 59;
+  --tone-51405e: rgb(64, 81, 94);
+  --tone-51405e-rgb: 64, 81, 94;
+  --tone-ffadd0: rgb(173, 218, 255);
+  --tone-ffadd0-rgb: 173, 218, 255;
+  --tone-eee2f5: rgb(226, 236, 245);
+  --tone-eee2f5-rgb: 226, 236, 245;
+  --tone-c4b5cf: rgb(181, 195, 207);
+  --tone-c4b5cf-rgb: 181, 195, 207;
+  --tone-4a3a52: rgb(58, 71, 82);
+  --tone-4a3a52-rgb: 58, 71, 82;
+  --tone-e6d7ef: rgb(215, 228, 239);
+  --tone-e6d7ef-rgb: 215, 228, 239;
+  --tone-ddd2e6: rgb(210, 221, 230);
+  --tone-ddd2e6-rgb: 210, 221, 230;
+  --tone-302638: rgb(38, 48, 56);
+  --tone-302638-rgb: 38, 48, 56;
+}
+
+.palette-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font: 800 0.95rem/1.5 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.palette-toggle:focus-visible {
+  outline: 2px solid var(--pink-strong);
+  outline-offset: 3px;
+}
+.palette-toggle-track {
+  width: 30px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pink-strong);
+}
+.palette-toggle-track::after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+.palette-toggle[aria-checked="true"] .palette-toggle-track::after {
+  transform: translateX(12px);
+}
+@media print {
+  .palette-toggle { display: none; }
+}
