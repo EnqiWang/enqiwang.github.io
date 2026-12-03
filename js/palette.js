@@ -17,7 +17,7 @@
     toggle.setAttribute('role', 'switch');
     toggle.setAttribute('aria-label', 'Blue color palette');
     toggle.setAttribute('aria-checked', String(palette === 'blue'));
-    toggle.innerHTML = '<span>Pink</span><span class="palette-toggle-track" aria-hidden="true"></span><span>Blue</span>';
+    toggle.innerHTML = '<span class="palette-toggle-track" aria-hidden="true"></span>';
     toggle.addEventListener('click', () => {
       palette = root.dataset.palette === 'blue' ? 'pink' : 'blue';
       root.dataset.palette = palette;
