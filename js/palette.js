@@ -6,7 +6,7 @@
   try {
     if (localStorage.getItem(storageKey) === 'pink') palette = 'pink';
   } catch {
-    // The switch still works when browser storage is unavailable.
+    // Palette swapping still works when browser storage is unavailable.
   }
   root.dataset.palette = palette;
 
@@ -14,14 +14,17 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'palette-toggle';
-    toggle.setAttribute('role', 'switch');
-    toggle.setAttribute('aria-label', 'Blue color palette');
-    toggle.setAttribute('aria-checked', String(palette === 'blue'));
-    toggle.innerHTML = '<span class="palette-toggle-track" aria-hidden="true"></span>';
+    const updateLabel = () => {
+      const label = `Switch to ${palette === 'blue' ? 'pink' : 'blue'} color palette`;
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    };
+    updateLabel();
+    toggle.innerHTML = '<svg class="palette-swap-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"/></svg>';
     toggle.addEventListener('click', () => {
       palette = root.dataset.palette === 'blue' ? 'pink' : 'blue';
       root.dataset.palette = palette;
-      toggle.setAttribute('aria-checked', String(palette === 'blue'));
+      updateLabel();
       try {
         localStorage.setItem(storageKey, palette);
       } catch {
