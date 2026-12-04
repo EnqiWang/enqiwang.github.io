@@ -110,6 +110,21 @@
       gap: 20px;
       align-items: start;
     }
+    #concept .project-figure img {
+      height: clamp(260px, 34vw, 420px);
+      object-fit: contain;
+    }
+    .pcb-gallery {
+      grid-template-columns: minmax(0, .287fr) minmax(0, .444fr) minmax(0, .304fr);
+      gap: 12px;
+      max-width: 686px;
+      margin-inline: auto;
+    }
+    .pcb-gallery img { height: auto; }
+    .project-figure .button-caps-render {
+      max-width: 160px;
+      margin-inline: auto;
+    }
     .print-comparison {
       display: flex;
       justify-content: center;
@@ -262,7 +277,7 @@
         <figcaption>Breadboard functionality testing</figcaption>
       </figure>
       <div class="step-copy ecad-board-copy">
-        <p>I completed the schematic in KiCad, verified the footprints, and routed the PCB. After reviewing the layout, I sent it to JLCPCB for manufacturing in November 2026. Next are board testing and desoldering the KY-023 joystick module for assembly.</p>
+        <p>I drew the schematic, checked the footprints, and routed the PCB in KiCad. I ordered the board from JLCPCB in November 2026. Once it arrived, I soldered all the components and installed the M3 threaded inserts.</p>
       </div>
       <figure class="project-figure">
         <a href="icons_images/Airmouse/Schematics.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open AirMouse circuit schematic at full size">
@@ -270,7 +285,7 @@
         </a>
         <figcaption>KiCad circuit schematic · Double-click to view full size</figcaption>
       </figure>
-      <div class="figure-grid">
+      <div class="figure-grid pcb-gallery">
         <figure class="project-figure">
           <img src="icons_images/Airmouse/routing.jpg" alt="AirMouse PCB routing in KiCad showing traces, button footprints, and component connections" loading="lazy" decoding="async">
           <figcaption>KiCad PCB routing</figcaption>
@@ -279,15 +294,21 @@
           <img src="icons_images/Airmouse/PCB3D.png" alt="3D preview of the AirMouse PCB with buttons, joystick, switch, and microcontroller" loading="lazy" decoding="async">
           <figcaption>PCB 3D preview</figcaption>
         </figure>
+        <figure class="project-figure">
+          <img src="icons_images/Airmouse/PCB.jpg" alt="Assembled AirMouse PCB inside the pink enclosure with buttons, joystick, ESP32, IMU, and buzzer installed" loading="lazy" decoding="async">
+          <figcaption>Soldered PCB inside the enclosure</figcaption>
+        </figure>
       </div>
-      <div class="media-placeholder"><strong>In progress</strong></div>
+      <div class="step-copy ecad-board-copy">
+        <p>I checked the components with a multimeter and ran the firmware button test. Both checks passed.</p>
+      </div>
     </section>
 
     <section id="mcad" class="process-section airmouse-section">
       <div class="step-meta"><span class="step-number">03</span><span class="step-status">MCAD &amp; fabrication</span></div>
       <h2 class="gallery-title">Mechanical design &amp; 3D printing</h2>
       <div class="step-copy">
-        <p>I measured the components and designed the enclosure in Fusion 360 using the PCB's ECAD STEP file. I then imported the model into Bambu Slicer and selected the print colors. The enclosure is ready for printing and fit testing.</p>
+        <p>I measured the components and used the PCB's STEP file to design the enclosure in Fusion 360. I prepared the print in Bambu Slicer and 3D printed the enclosure.</p>
       </div>
       <div class="figure-grid">
         <figure class="project-figure">
@@ -644,12 +665,25 @@ void loop() {
     </section>
 
     <section id="next-steps" class="process-section airmouse-section">
-      <div class="step-meta"><span class="step-number">05</span><span class="step-status planned">Upcoming work</span></div>
-      <h2 class="gallery-title">Assembly &amp; final testing</h2>
+      <div class="step-meta"><span class="step-number">05</span><span class="step-status">Build update &middot; Dec 3, 2026</span></div>
+      <h2 class="gallery-title">Assembly, button caps &amp; testing</h2>
       <div class="step-copy">
-        <p>Next, I will solder and assemble the controller, debug the firmware in C++ on the final hardware, and test it with a PC game. Testing will cover the inputs, mode switching, Bluetooth connection, and whether the buttons are comfortable to reach during one-handed play.</p>
+        <p>I also 3D printed labeled button caps. The mixed buttons on the controller are placeholders; I'll replace them with the printed caps.</p>
       </div>
-      <div class="media-placeholder"><strong>In progress</strong></div>
+      <div class="figure-grid">
+        <figure class="project-figure">
+          <img class="button-caps-render" src="icons_images/Airmouse/ButtonCapsRender.png" alt="Slicer preview of pink controller button caps with white letters and Home, plus, and minus symbols" loading="lazy" decoding="async">
+          <figcaption>Button caps in Bambu Slicer</figcaption>
+        </figure>
+        <figure class="project-figure">
+          <img src="icons_images/Airmouse/Product_Need_Revision.jpg" alt="Pink AirMouse controller with temporary assorted buttons beside newly printed labeled button caps" loading="lazy" decoding="async">
+          <figcaption>Controller with placeholder buttons and the printed caps beside it</figcaption>
+        </figure>
+      </div>
+      <div class="step-copy ecad-board-copy">
+        <p>After finals, I'll keep working on the C++ firmware for dual gamepad mode and air-mouse controls, then record a gameplay demo.</p>
+        <p>If I have time, I'll add a rechargeable LiPo battery pack to the next PCB version.</p>
+      </div>
     </section>
 
     <section id="bom" class="bom-section airmouse-section">
