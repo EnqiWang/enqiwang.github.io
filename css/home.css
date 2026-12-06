@@ -355,6 +355,10 @@ p {
   transform: scale(1.03);
 }
 
+.project-image-airmouse {
+  padding: 12px;
+}
+
 .project-body {
   padding: 18px 18px 20px;
   background: linear-gradient(180deg,

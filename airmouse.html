@@ -8,8 +8,20 @@
   <link rel="stylesheet" href="css/project.css">
   <style>
     .airmouse-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
       max-width: 850px;
       margin: 26px auto 0;
+    }
+
+    .airmouse-cover { display: block; width: 100%; height: auto; }
+    .airmouse-copy { min-width: 0; }
+
+    @media (max-width: 640px) {
+      .airmouse-hero { grid-template-columns: 1fr; }
+      .airmouse-cover { max-width: 360px; margin-inline: auto; }
     }
 
     .airmouse-section h2 { color: var(--tone-6f3d67); }
@@ -200,6 +212,7 @@
       <h2 class="subtitle">One-handed adaptive gaming remote</h2>
       <div class="underline"></div>
       <div class="airmouse-hero">
+        <img class="airmouse-cover" src="icons_images/Airmouse/beautiful_Airmouse_cover.png" alt="Assembled pink AirMouse controller with labeled button caps and a joystick" fetchpriority="high" decoding="async" width="1280" height="1280">
         <div class="airmouse-copy">
           <p>A one-handed adaptive controller with a joystick, motion input, and Bluetooth connectivity. I designed the electronics, firmware, PCB, and enclosure for my PlayStation Career Pathways Prompt 3 project.</p>
           <p><strong>Role:</strong> Hardware Designer &amp; Firmware Developer<br><strong>Tools:</strong> ESP32, BNO080 IMU, KiCad, Fusion 360 &amp; Bambu Slicer</p>
@@ -665,10 +678,10 @@ void loop() {
     </section>
 
     <section id="next-steps" class="process-section airmouse-section">
-      <div class="step-meta"><span class="step-number">05</span><span class="step-status">Build update &middot; Dec 3, 2026</span></div>
-      <h2 class="gallery-title">Assembly, button caps &amp; testing</h2>
+      <div class="step-meta"><span class="step-number">05</span><span class="step-status">Final assembly</span></div>
+      <h2 class="gallery-title">Labeled button caps &amp; assembled controller</h2>
       <div class="step-copy">
-        <p>I also 3D printed labeled button caps. The mixed buttons on the controller are placeholders; I'll replace them with the printed caps.</p>
+        <p>I also 3D printed labeled button caps.</p>
       </div>
       <div class="figure-grid">
         <figure class="project-figure">
@@ -676,13 +689,9 @@ void loop() {
           <figcaption>Button caps in Bambu Slicer</figcaption>
         </figure>
         <figure class="project-figure">
-          <img src="icons_images/Airmouse/Product_Need_Revision.jpg" alt="Pink AirMouse controller with temporary assorted buttons beside newly printed labeled button caps" loading="lazy" decoding="async">
-          <figcaption>Controller with placeholder buttons and the printed caps beside it</figcaption>
+          <img src="icons_images/Airmouse/Product_Need_Revision.jpg" alt="Pink AirMouse controller beside 3D-printed labeled button caps" loading="lazy" decoding="async">
+          <figcaption>AirMouse and 3D-printed labeled button caps</figcaption>
         </figure>
-      </div>
-      <div class="step-copy ecad-board-copy">
-        <p>After finals, I'll keep working on the C++ firmware for dual gamepad mode and air-mouse controls, then record a gameplay demo.</p>
-        <p>If I have time, I'll add a rechargeable LiPo battery pack to the next PCB version.</p>
       </div>
     </section>
 
