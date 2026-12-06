@@ -6,6 +6,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Electric Guitar | Enqi Wang</title>
   <link rel="stylesheet" href="css/project.css">
+  <style>
+    .circuit-copy { max-width: 850px; margin: 0 auto 30px; color: var(--muted); line-height: 1.85; }
+    .circuit-copy h3 { margin: 24px 0 8px; color: var(--tone-6f3d67); font-size: 1.08rem; }
+    .circuit-copy p { margin-bottom: 16px; }
+    .circuit-copy a { text-decoration: underline; text-underline-offset: 3px; }
+    .circuit-path { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--lavender); }
+    #bom a { text-decoration: underline; text-underline-offset: 3px; }
+    .wood-gallery { display: flex; justify-content: center; gap: 12px; align-items: center; }
+    .wood-gallery .guitar-image { width: auto; max-width: 100%; height: clamp(180px, 26vw, 330px); object-fit: contain; }
+    .pcb-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 30px; }
+    .pcb-views figure { margin: 0; min-width: 0; }
+    .pcb-views img { display: block; width: 100%; height: 260px; object-fit: contain; }
+    .pcb-views figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 640px) {
+      .wood-gallery { flex-direction: column; }
+      .wood-gallery .guitar-image { height: 300px; }
+      .pcb-views { grid-template-columns: 1fr; }
+      .pcb-views img { height: 230px; }
+    }
+  </style>
 
   <script src="js/palette.js"></script>
 </head>
@@ -50,7 +70,7 @@
 
       <h2 class="gallery-title">Wood Design and Fabrication</h2>
 
-      <div class="image-row">
+      <div class="image-row wood-gallery">
         <img src="icons_images/Guitar/Wood_Fabrication.jpg" alt="Wood Fabrication" class="guitar-image" loading="lazy" decoding="async">
         <img src="icons_images/Guitar/Wood_Fabrication2.jpg" alt="Wood Fabrication" class="guitar-image" loading="lazy" decoding="async">
 
@@ -65,17 +85,69 @@
       <h2 class="gallery-title">Filter Design and Test</h2>
 
       <div class="image-row">
-        <img src="icons_images/Guitar/schematic.jpg" alt="Filter Design" class="process-image" loading="lazy" decoding="async">
+        <img src="icons_images/Guitar/schematic.jpg" alt="KiCad schematic of the LM324 active Twin-T notch filter, input gain stage, and TC7660 negative supply" class="process-image" loading="lazy" decoding="async" width="1267" height="887">
       </div>
 
-      <p class="lead">
-        The main goal of this design is to create a notch filter that blocks the fundamental frequency of an unfretted
-        guitar string. The filter must reduce this frequency by at least 20dB without attenuating adjacent notes, which
-        requires a high Q-factor. The circuit also needs to use a dual power supply (V+ and V-) to power the op-amps. To
-        meet these requirements, we used a Twin-T notch filter design. The following section analyzes this circuit to
-        show how it meets the requirements for gain (K), center frequency (𝜔0), and quality factor (Q).
+      <div class="circuit-copy">
+        <p>The design target was to attenuate the open G string at 196 Hz by at least 20 dB relative to the
+          passband, while minimizing the effect on adjacent notes. That means reducing the voltage at the notch
+          to one tenth of the passband level. The schematic uses three sections of one LM324 quad op-amp:
+          an input amplifier, an output buffer, and a feedback buffer that narrows the notch.</p>
+        <p class="circuit-path"><strong>Signal path:</strong> IN3 &rarr; input amplifier (LM324 pins 10, 9, 8)
+          &rarr; Twin-T RC network &rarr; output buffer (pins 3, 2, 1) &rarr; 10 &micro;F coupling capacitor &rarr; OUT3.</p>
 
-      </p>
+        <h3>1. Battery power and the negative rail</h3>
+        <p>The 9 V battery supplies V+, and the on/off switch completes the battery return to ground.
+          The LED and its 1 k&Omega; series resistor provide a power indicator. U4, the TC7660 charge pump,
+          generates V&minus; from V+ using a 10 &micro;F flying capacitor between CAP+ and CAP&minus;.
+          The other two 10 &micro;F capacitors bypass the positive supply and smooth the negative output.
+          Ideally, a fresh 9 V source gives approximately +9 V and &minus;9 V relative to ground; the negative
+          voltage drops in magnitude under load. These rails power LM324 pins 4 and 11, allowing the audio
+          signal to swing above and below ground.</p>
+
+        <h3>2. Input amplification: K = 10</h3>
+        <p>IN3 feeds the non-inverting input at pin 10. RF1 (9 k&Omega;) feeds the output at pin 8 back to
+          the inverting input at pin 9, and RG1 (1 k&Omega;) connects that input to ground. The resulting gain is
+          <strong>K = 1 + RF1 / RG1 = 10</strong>, or 20 dB. This raises the pickup signal before filtering
+          and gives the RC network a low-impedance drive. Large input signals can still clip if the amplified
+          voltage approaches the op-amp's output limits.</p>
+
+        <h3>3. Twin-T network: setting the 196 Hz notch</h3>
+        <p>The two parallel T-shaped paths cancel each other near the notch frequency. The resistive path
+          uses R1 and the series combination R2a1 + R2b1 (3.3 k&Omega; + 470 &Omega;), with C3a1 and C3b1
+          connected in parallel at its midpoint. The capacitive path uses C1 and C2 in series, with R3
+          at its midpoint. All four capacitors are 0.22 &micro;F, so the parallel pair provides 0.44 &micro;F.</p>
+        <p>For a balanced Twin-T, the two series resistances are R, the midpoint resistance is R/2,
+          the series capacitors are C, and the midpoint capacitance is 2C. Its ideal center frequency is
+          <strong>f<sub>0</sub> = 1 / (2&pi;RC)</strong>. Using R &asymp; 3.69 k&Omega; and C = 0.22 &micro;F
+          gives about 196 Hz. R1 and R3 are adjustable resistors, shown at 3.612 k&Omega; and 1.8455 k&Omega;
+          in the schematic. Because the displayed resistor values are not perfectly balanced, the formula
+          is a design estimate; component matching and adjustment determine the actual notch depth and location.</p>
+
+        <h3>4. Active feedback: keeping the notch narrow</h3>
+        <p>The section at pins 3, 2, and 1 is a voltage follower that buffers the filter output.
+          RQ1 (470 &Omega;) and RQ2 (68 k&Omega;) take a fraction of that output, and the follower at pins
+          5, 6, and 7 drives the shared reference of the two T networks. This positive feedback raises
+          the quality factor Q, making the rejected band narrower. For the ideal balanced circuit,
+          <strong>&beta; = RQ2 / (RQ1 + RQ2) &asymp; 0.993</strong> and
+          <strong>Q = 1 / [4(1 &minus; &beta;)] &asymp; 36</strong>. That corresponds to an approximate
+          5.4 Hz bandwidth at 196 Hz. These are nominal calculations; resistor and capacitor mismatch,
+          op-amp behavior, and loading affect the measured response.</p>
+
+        <h3>5. Output coupling and measured results</h3>
+        <p>Cout2 (10 &micro;F) AC-couples the buffered signal to OUT3, blocking DC from reaching the next
+          audio stage. Together with the connected equipment's input resistance, it also sets a low-frequency
+          high-pass corner. IN3 and OUT3 each use pin 2 as the ground return. The fourth LM324 section
+          (pins 12&ndash;14) is marked unused in this drawing; KiCad PWR_FLAG symbols are electrical-rule-check
+          markers, so they are not physical BOM components.</p>
+        <p>The final measured notch was approximately <strong>191 Hz</strong>, about 2.6% below the 196 Hz
+          target. This is consistent with sensitivity to RC tolerances and tuning. A frequency sweep is
+          needed to verify both the notch depth and attenuation at neighboring notes; the measured center
+          frequency alone does not establish that the 20 dB rejection target was met.</p>
+        <p>Design references:
+          <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad8244.pdf#page=17" target="_blank" rel="noopener noreferrer">Analog Devices active Twin-T example</a>
+          and <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/TC7660-Data-Sheet-DS20001465.pdf" target="_blank" rel="noopener noreferrer">Microchip TC7660 datasheet</a>.</p>
+      </div>
 
       <h2 class="gallery-title">Printed-Circuit-Board (PCB) Layout</h2>
 
@@ -83,11 +155,22 @@
         <img src="icons_images/Guitar/PCB.png" alt="PCB Layout" class="process-image" loading="lazy" decoding="async">
       </div>
 
+      <div class="pcb-views" aria-label="PCB front and back 3D views">
+        <figure>
+          <img src="icons_images/Guitar/PCB_3DViewFront.jpg" alt="Front 3D view of the guitar filter PCB with two blue trimmers, LM324, TC7660, and pin headers" loading="lazy" decoding="async" width="1052" height="619">
+          <figcaption>PCB 3D view &mdash; front</figcaption>
+        </figure>
+        <figure>
+          <img src="icons_images/Guitar/PCB_3DView_Back.jpg" alt="Back 3D view of the guitar filter PCB showing surface-mount resistors, capacitors, and through-hole connections" loading="lazy" decoding="async" width="981" height="643">
+          <figcaption>PCB 3D view &mdash; back</figcaption>
+        </figure>
+      </div>
+
       <p class="lead">
-        Hand-soldering all PCB components, including the aviation plug, switch, and LED connections. Simultaneously, we
+        I hand-soldered all PCB components, including the aviation plug, switch, and LED connections. Simultaneously, I
         fabricated the guitar by cutting the cigar box for the pickup, installing the bridges, and tuning the strings.
-        Before putting everything together, we spent some time on testing and debugging our PCB. Once an accurate output
-        was confirmed, we completed assembly by soldering the final connections between the aviation plug, output jack,
+        Before putting everything together, I spent some time on testing and debugging my PCB. Once an accurate output
+        was confirmed, I completed assembly by soldering the final connections between the aviation plug, output jack,
         pickup, and the PCB.
 
       </p>
@@ -112,24 +195,66 @@
       <h2 class="gallery-title">Final Electrical Testing</h2>
 
       <p class="lead">
-        We encountered significant issues during the final testing phase that required extensive debugging. Initially,
+        I encountered significant issues during the final testing phase that required extensive debugging. Initially,
         the LED failed to light up,
-        so we used a multimeter to troubleshoot voltages and connections. We discovered that the LED resistor was not
+        so I used a multimeter to troubleshoot voltages and connections. I discovered that the LED resistor was not
         connected to the V+ plane,
-        so we soldered a jumper wire from the battery source to the resistor to fix it. Afterwards, we found that the
+        so I soldered a jumper wire from the battery source to the resistor to fix it. Afterwards, I found that the
         first gain stage output was
         non-functional and noisy due to an imbalance between the voltage rails. The negative rail measured only -3.4V
         compared to +8.6V on the
-        positive rail. Replacing the charge pump did not help, so we spent more time debugging the circuit by checking
+        positive rail. Replacing the charge pump did not help, so I spent more time debugging the circuit by checking
         the output at each gain/filter
-        stage. The problem was the feedback resistors and capacitors, so we resoldered all of them to ensure better
+        stage. The problem was the feedback resistors and capacitors, so I resoldered all of them to ensure better
         connectivity. This resolved the
-        power difference issue. Once the output signal was clean, we measured the notch filter frequency. It turned out
+        power difference issue. Once the output signal was clean, I measured the notch filter frequency. It turned out
         to be about 191 Hz instead
         of the target 196 Hz. This slight deviation is likely caused by standard component tolerances in the capacitors
         or other poor connections.
       </p>
 
+    </section>
+    <section id="bom" class="bom-section">
+      <h2 class="gallery-title">Bill of Materials (BOM)</h2>
+
+      <div class="sheet-frame" aria-label="Electric guitar bill of materials preview">
+        <div class="sheet-topbar">
+          <div><strong>Electric Guitar BOM</strong><span>Example replacement costs &middot; USD &middot; December 6, 2026</span></div>
+        </div>
+        <div class="sheet-scroll" tabindex="0" role="region" aria-label="Scrollable guitar bill of materials">
+          <table class="sheet-table" aria-label="Electric guitar bill of materials">
+            <thead>
+              <tr><th class="sheet-corner" aria-label="Row"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+            </thead>
+            <tbody>
+              <tr class="sheet-header-row"><th scope="row">1</th><td>Level</td><td>Part # / Reference</td><td>Part Name</td><td>Description</td><td>Material</td><td>Cost (USD)</td><td>External Component Vendor</td></tr>
+              <tr><th scope="row">2</th><td>1</td><td></td><td>Electric Guitar</td><td>1 cigar-box guitar with an active 196 Hz notch-filter board</td><td>Mixed</td><td></td><td></td></tr>
+              <tr><th scope="row">3</th><td>1.1</td><td>U3 / LM324</td><td>Quad Operational Amplifier</td><td>1 IC; input gain, filter output buffer, and active feedback buffer; Example LM324N, PDIP-14; 1 &times; $0.55.</td><td>N/A</td><td>$0.55</td><td><a href="https://www.digikey.com/en/products/detail/texas-instruments/LM324N/277627" target="_blank" rel="noopener noreferrer">DigiKey &middot; LM324N</a></td></tr>
+              <tr><th scope="row">4</th><td>1.2</td><td>U4 / TC7660</td><td>Inverting Charge Pump</td><td>1 IC; generates the negative supply from the 9 V battery; Example TC7660CPA, PDIP-8; 1 &times; $1.12.</td><td>N/A</td><td>$1.12</td><td><a href="https://www.digikey.com/en/products/detail/microchip-technology/TC7660CPA/115285" target="_blank" rel="noopener noreferrer">DigiKey &middot; TC7660CPA</a></td></tr>
+              <tr><th scope="row">5</th><td>1.3</td><td>R1</td><td>Adjustable Filter Resistor</td><td>1 adjustable resistor; shown at 3.612 k&Omega;</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">6</th><td>1.4</td><td>R3</td><td>Adjustable Midpoint Resistor</td><td>1 adjustable resistor; shown at 1.8455 k&Omega;</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">7</th><td>1.5</td><td>R2a1</td><td>3.3 k&Omega; Resistor</td><td>1 resistor; series arm of the Twin-T network; Example 1/4 W, 1% metal film; 1 &times; $0.015.</td><td>N/A</td><td>$0.015</td><td><a href="https://www.taydaelectronics.com/resistor-3-3k-ohm-1-4w-1-metal-film-pkg-of-10.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-2607</a></td></tr>
+              <tr><th scope="row">8</th><td>1.6</td><td>R2b1, RQ1</td><td>470 &Omega; Resistors</td><td>2 resistors; Twin-T series-arm adjustment and Q feedback divider; Example 1/4 W, 1% metal film; 2 &times; $0.015.</td><td>N/A</td><td>$0.03</td><td><a href="https://www.taydaelectronics.com/10-x-resistor-470-ohm-1-4w-1-metal-film-pkg-of-10.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-2247</a></td></tr>
+              <tr><th scope="row">9</th><td>1.7</td><td>RQ2</td><td>68 k&Omega; Resistor</td><td>1 resistor; sets the feedback fraction with RQ1; Example 1/4 W, 1% metal film; 1 &times; $0.015.</td><td>N/A</td><td>$0.015</td><td><a href="https://www.taydaelectronics.com/resistor-68k-ohm-1-4w-1-metal-film-pkg-of-10.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-2334</a></td></tr>
+              <tr><th scope="row">10</th><td>1.8</td><td>RF1</td><td>9 k&Omega; Resistor</td><td>1 resistor; input amplifier feedback</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">11</th><td>1.9</td><td>RG1, LED series resistor</td><td>1 k&Omega; Resistors</td><td>2 resistors; amplifier gain setting and LED current limiting; Example 1/4 W, 1% metal film; 2 &times; $0.015.</td><td>N/A</td><td>$0.03</td><td><a href="https://www.taydaelectronics.com/10-x-resistor-1k-ohm-1-4w-1-metal-film-pkg-of-10.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-2200</a></td></tr>
+              <tr><th scope="row">12</th><td>1.10</td><td>C1, C2, C3a1, C3b1</td><td>0.22 &micro;F Filter Capacitors</td><td>4 capacitors; C3a1 and C3b1 form a parallel 0.44 &micro;F midpoint branch; Example 100 V, 5% polyester film, 5 mm lead spacing; 4 &times; $0.14.</td><td>N/A</td><td>$0.56</td><td><a href="https://www.taydaelectronics.com/0-22uf-100v-5-polyester-film-box-type-capacitor.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-565</a></td></tr>
+              <tr><th scope="row">13</th><td>1.11</td><td>10u4, 10u5, 10u6, Cout2</td><td>10 &micro;F Capacitors</td><td>4 capacitors; charge-pump flying capacitor, two supply capacitors, and output coupling; Example 35 V radial electrolytic, 5 &times; 11 mm; 4 &times; $0.02.</td><td>N/A</td><td>$0.08</td><td><a href="https://www.taydaelectronics.com/10uf-35v-105c-radial-electrolytic-capacitor-5x11mm.html" target="_blank" rel="noopener noreferrer">Tayda &middot; A-4548</a></td></tr>
+              <tr><th scope="row">14</th><td>1.12</td><td>LED</td><td>Power Indicator</td><td>1 LED</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">15</th><td>1.13</td><td>ON/OFF</td><td>Power Switch</td><td>1 switch; disconnects the battery return</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">16</th><td>1.14</td><td>9V2</td><td>9 V Battery and Connection</td><td>1 battery plus matching battery connection</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">17</th><td>1.15</td><td>IN3, OUT3</td><td>Board Audio Connections</td><td>2 two-pin connections; signal and ground for audio input and output</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">18</th><td>1.16</td><td></td><td>Custom Filter PCB</td><td>1 board; component packages and footprints must match the PCB layout</td><td>N/A</td><td></td><td></td></tr>
+              <tr><th scope="row">19</th><td>1.17</td><td></td><td>Magnetic Pickup</td><td>Pickup assembly; converts string vibrations into the input audio signal</td><td>Mixed</td><td></td><td></td></tr>
+              <tr><th scope="row">20</th><td>1.18</td><td></td><td>Aviation Connector, Output Jack, and Wiring</td><td>Final connections between the pickup, filter board, and external amplifier</td><td>Mixed</td><td></td><td></td></tr>
+              <tr><th scope="row">21</th><td>1.19</td><td></td><td>Cigar-Box Body and Neck</td><td>1 body and 1 neck; wood supplied by EE 202 staff</td><td>Wood</td><td></td><td>EE 202 staff (wood)</td></tr>
+              <tr><th scope="row">22</th><td>1.20</td><td></td><td>Strings, Bridges, and Mounting Hardware</td><td>Guitar assembly hardware</td><td>Mixed</td><td></td><td></td></tr>
+              <tr class="sheet-total-row"><th scope="row">23</th><td></td><td></td><td><strong>Priced Components Subtotal</strong></td><td>8 priced rows only; excludes blank costs and unused pack quantities</td><td></td><td><strong>$2.40</strong></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="bom-intro">Prices cover the quantities used, excluding shipping, tax, and tariffs. Tayda resistors require multiples of 10. Linked parts are replacement examples; verify PCB fit. Unverified costs and suppliers are blank.</p>
     </section>
   </main>
   <p class="footer-note">
