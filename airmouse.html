@@ -9,19 +9,19 @@
   <style>
     .airmouse-hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
       align-items: center;
-      gap: 28px;
+      gap: 20px;
       max-width: 850px;
-      margin: 26px auto 0;
+      margin: 12px auto 0;
     }
 
     .airmouse-cover { display: block; width: 100%; height: auto; }
     .airmouse-copy { min-width: 0; }
 
     @media (max-width: 640px) {
-      .airmouse-hero { grid-template-columns: 1fr; }
-      .airmouse-cover { max-width: 360px; margin-inline: auto; }
+      .airmouse-hero { grid-template-columns: 1fr; gap: 12px; }
+      .airmouse-cover { max-width: 240px; margin-inline: auto; }
     }
 
     .airmouse-section h2 { color: var(--tone-6f3d67); }
@@ -175,7 +175,7 @@
 
     .airmouse-section { scroll-margin-top: 100px; }
     #bom a { text-decoration: underline; text-underline-offset: 3px; }
-    #software .step-copy a { color: #0066cc; text-decoration: underline; text-underline-offset: 3px; }
+    #software .step-copy a, .airmouse-copy a { color: #0066cc; text-decoration: underline; text-underline-offset: 3px; }
     .firmware-preview {
       max-height: 350px;
       overflow: auto;
@@ -216,6 +216,7 @@
         <div class="airmouse-copy">
           <p>A one-handed adaptive controller with a joystick, motion input, and Bluetooth connectivity. I designed the electronics, firmware, PCB, and enclosure for my PlayStation Career Pathways Prompt 3 project.</p>
           <p><strong>Role:</strong> Hardware Designer &amp; Firmware Developer<br><strong>Tools:</strong> ESP32, BNO080 IMU, KiCad, Fusion 360 &amp; Bambu Slicer</p>
+          <p><a href="https://github.com/EnqiWang/AccessibleAdaptiveController" target="_blank" rel="noopener noreferrer">GitHub repo</a></p>
         </div>
       </div>
     </section>
@@ -236,10 +237,11 @@
 
     <section id="concept" class="process-section airmouse-section">
       <div class="step-meta"><span class="step-number">01</span><span class="step-status">Initial conception</span></div>
-      <h2 class="gallery-title">The one-handed control concept</h2>
+      <h2 class="gallery-title">Background &amp; motivation</h2>
       <div class="step-copy">
-        <p>I wanted to build an adaptive controller for players who use one hand. I sketched a few TV-remote-style layouts with a joystick, directional controls, and game buttons within reach.</p>
-        <p>The joystick controls movement, while rotating the remote could control the camera or aiming. This reduces dependence on a second analog stick and leaves more room for buttons.</p>
+        <p>I started AirMouse as a solo project for the PlayStation Fall 2026 Game Jam. I wanted to explore how a controller could bring movement, camera control, and game buttons into a device operated with one hand.</p>
+        <p>A traditional gamepad spreads its controls across two grips, with separate analog sticks for movement and camera control. My design question was how to bring those inputs together for a player using one hand. I sketched TV-remote-style layouts to explore where the joystick, directional controls, and game buttons could fit.</p>
+        <p>I chose motion input so rotating the controller could handle camera movement or aiming while the joystick handles movement. This reduces dependence on a second analog stick and leaves more room for buttons. The same motion sensor also supports an air-mouse mode for moving a PC cursor, bringing gamepad and desktop controls into one device.</p>
       </div>
       <div class="figure-grid">
         <figure class="project-figure">
