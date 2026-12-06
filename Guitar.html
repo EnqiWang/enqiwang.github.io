@@ -19,11 +19,38 @@
     .pcb-views figure { margin: 0; min-width: 0; }
     .pcb-views img { display: block; width: 100%; height: 260px; object-fit: contain; }
     .pcb-views figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: .9rem; }
+    .project-facts { text-align: center; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+    .guitar-hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 28px; align-items: center; }
+    .guitar-hero-image { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+    .guitar-overview { min-width: 0; }
+    .guitar-overview h3 { margin-bottom: 12px; color: var(--tone-6f3d67); }
+    .guitar-overview .lead, .guitar-overview .project-facts { text-align: left; }
+    .guitar-overview .project-facts { margin-bottom: 0; }
+    .circuit-details { margin: 24px 0; }
+    .circuit-details summary { cursor: pointer; color: var(--tone-6f3d67); font-weight: 700; padding: 14px 0; }
+    .circuit-equation { overflow-x: auto; padding: 14px; background: var(--lavender); border-radius: 12px; text-align: center; }
+    .test-views img { height: 300px; }
+    .component-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 14px; margin: 24px 0 16px; }
+    .component-gallery figure { margin: 0; min-width: 0; text-align: center; }
+    .component-gallery figcaption { min-height: 44px; margin-bottom: 12px; color: var(--tone-6f3d67); font-size: .88rem; font-weight: 700; line-height: 1.4; }
+    .component-image { width: 100px; max-width: 100%; height: 90px; margin-inline: auto; display: flex; justify-content: center; align-items: center; }
+    .component-image img { width: 100%; height: 100%; object-fit: contain; }
+    .component-sources { margin: 0 0 30px; text-align: center; color: var(--muted); font-size: .78rem; }
+    .component-sources a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .component-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .component-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 640px) {
+      .guitar-hero { grid-template-columns: 1fr; gap: 20px; }
+      .guitar-hero-image { max-height: 340px; }
       .wood-gallery { flex-direction: column; }
       .wood-gallery .guitar-image { height: 300px; }
       .pcb-views { grid-template-columns: 1fr; }
       .pcb-views img { height: 230px; }
+      .guitar-results { grid-template-columns: 1fr; }
     }
   </style>
 
@@ -47,23 +74,23 @@
   <main>
     <section class="section">
       <h1 class="section-title">Electric Guitar</h1>
-      <h2 class="gallery-title" style="text-transform: lowercase;">Hardware Engineer</h2>
+      <h2 class="subtitle">Cigar-box guitar with an active analog notch filter</h2>
       <div class="underline"></div>
 
-      <p class="lead">
-        A <span class="highlight">cigar-box electric guitar</span> is a simple guitar built using a wooden cigar box as
-        the body, a wooden neck, magnetic pickups, and basic electronic circuitry.
-        It operates on the same principles as a common electric guitar by converting string vibrations into electrical
-        signals that can be amplified.
-        As part of this project, I also practiced designing a <strong>Twin-T notch (band-stop) filter</strong> to
-        suppress the fundamental frequency of the G string (196 Hz) while preserving the surrounding notes.
-        I built this project with Stephanie Shi during EE 202.
+      <div class="guitar-hero">
+        <img src="icons_images/optimized/Guitar/Guitar2.png.jpg" alt="Perspective view of the assembled cigar-box electric guitar" class="guitar-hero-image" fetchpriority="high" decoding="async" width="1177" height="1337">
+        <div class="guitar-overview">
+          <h3>Overview</h3>
+          <p class="lead">
+        I built a <span class="highlight">cigar-box electric guitar</span> with an active Twin-T filter targeting
+        the G string's <strong>196 Hz fundamental</strong>. I analyzed the circuit, assembled the PCB, and
+        debugged its power and feedback connections, achieving a clean output with a notch near <strong>191 Hz</strong>.
       </p>
-
-      <div class="image-row">
-        <img src="icons_images/Guitar/Guitar1.png" alt="Front View" class="guitar-image" loading="lazy" decoding="async">
-        <img src="icons_images/optimized/Guitar/Guitar2.png.jpg" alt="Perspective View" class="guitar-image" loading="lazy" decoding="async" width="1177" height="1337">
+      <p class="project-facts"><strong>Role:</strong> Hardware engineering, assembly, and electrical testing<br>
+        <strong>Tools:</strong> KiCad, LTspice, oscilloscope, function generator, multimeter, and soldering tools<br>
+        </div>
       </div>
+
     </section>
 
     <section class="process-section">
@@ -77,77 +104,100 @@
       </div>
 
       <p class="lead">
-        The objective of this project is to build a cigar-box electric guitar and a notch (bandstop)
-        filter that suppresses the fundamental frequency of the G string (196 Hz) without affecting other notes.
-        The raw wood was manufactured by EE 202 staff.
+        I marked the wood for machining by EE 202 staff, then assembled the neck, cigar-box body,
+        pickup, bridges, and strings.
       </p>
 
-      <h2 class="gallery-title">Filter Design and Test</h2>
+      <h2 class="gallery-title">Electronics &amp; ECAD</h2>
+      <p class="lead">I used an LM324 op-amp, TC7660 charge pump, and adjustable RC network to amplify and filter the pickup signal.</p>
+      <div class="component-gallery" aria-label="Guitar electronic components">
+        <figure>
+          <figcaption>LM324<br>Op-Amp</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/LM324%20SOIC-14%20Reference.jpg" alt="LM324 op-amp in a 14-pin surface-mount package" loading="lazy" decoding="async" width="800" height="800"></div>
+        </figure>
+        <figure>
+          <figcaption>TC7660<br>Charge Pump</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/TC7660%20SOIC-8.png" alt="Microchip TC7660 charge-pump IC in an eight-pin surface-mount package" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <figcaption>Trimmer<br>Potentiometers</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/51DCLD4iEAL.jpg" alt="Blue Bourns 3296 trimmer potentiometer with an adjustment screw" loading="lazy" decoding="async" width="1200" height="1200"></div>
+        </figure>
+        <figure>
+          <figcaption>SMD<br>Resistors</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/SMD%20chip%20resistor.png" alt="Surface-mount chip resistor" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <figcaption>SMD<br>Capacitors</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/ceramic%20SMD%20capacitor.jpg" alt="Ceramic surface-mount capacitor" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <figcaption>Magnetic<br>Guitar Pickup</figcaption>
+          <div class="component-image"><img src="icons_images/Electronics%20Component/Magnetic%20Guitar%20Pickup.png" alt="Illustrative black magnetic guitar pickup with six pole pieces" loading="lazy" decoding="async" width="767" height="767"></div>
+        </figure>
+      </div>
+     
+
+      <div class="circuit-copy">
+        <p>I used node equations to analyze the Twin-T network, then examined active feedback to raise its
+          passive Q of 0.25 and narrow the notch around the target note.</p>
+        <p class="circuit-equation" aria-label="Second-order notch-filter transfer function">
+          H(s) = K(s<sup>2</sup> + &omega;<sub>0</sub><sup>2</sup>) /
+          [s<sup>2</sup> + (&omega;<sub>0</sub>/Q)s + &omega;<sub>0</sub><sup>2</sup>]</p>
+        <p><strong>K controls gain, &omega;<sub>0</sub> the notch frequency, and Q its sharpness.</strong>
+          My analysis used R = 3.77 k&Omega; and C = 220 nF, predicting <strong>191.9 Hz</strong>,
+          with Q = 8.5 at 97.1% feedback. The KiCad circuit below uses adjustable resistors and different
+          Q-feedback values.</p>
+      </div>
 
       <div class="image-row">
         <img src="icons_images/Guitar/schematic.jpg" alt="KiCad schematic of the LM324 active Twin-T notch filter, input gain stage, and TC7660 negative supply" class="process-image" loading="lazy" decoding="async" width="1267" height="887">
       </div>
 
+      <details class="circuit-details">
+        <summary>How the KiCad circuit works: power, gain, tuning, and feedback</summary>
       <div class="circuit-copy">
-        <p>The design target was to attenuate the open G string at 196 Hz by at least 20 dB relative to the
-          passband, while minimizing the effect on adjacent notes. That means reducing the voltage at the notch
-          to one tenth of the passband level. The schematic uses three sections of one LM324 quad op-amp:
-          an input amplifier, an output buffer, and a feedback buffer that narrows the notch.</p>
+        <p>Three LM324 sections provide input gain, output buffering, and feedback to narrow the notch.
+          The 20 dB rejection target corresponds to one tenth of the passband voltage.</p>
         <p class="circuit-path"><strong>Signal path:</strong> IN3 &rarr; input amplifier (LM324 pins 10, 9, 8)
           &rarr; Twin-T RC network &rarr; output buffer (pins 3, 2, 1) &rarr; 10 &micro;F coupling capacitor &rarr; OUT3.</p>
 
         <h3>1. Battery power and the negative rail</h3>
-        <p>The 9 V battery supplies V+, and the on/off switch completes the battery return to ground.
-          The LED and its 1 k&Omega; series resistor provide a power indicator. U4, the TC7660 charge pump,
-          generates V&minus; from V+ using a 10 &micro;F flying capacitor between CAP+ and CAP&minus;.
-          The other two 10 &micro;F capacitors bypass the positive supply and smooth the negative output.
-          Ideally, a fresh 9 V source gives approximately +9 V and &minus;9 V relative to ground; the negative
-          voltage drops in magnitude under load. These rails power LM324 pins 4 and 11, allowing the audio
-          signal to swing above and below ground.</p>
+        <p>The 9 V battery supplies V+, while the TC7660 charge pump generates V&minus; using a 10 &micro;F
+          flying capacitor. Two more 10 &micro;F capacitors filter the rails. The dual supply lets the LM324
+          handle signals above and below ground; the negative rail's magnitude decreases under load.
+          A switch controls power, and an LED with a 1 k&Omega; resistor indicates operation.</p>
 
         <h3>2. Input amplification: K = 10</h3>
-        <p>IN3 feeds the non-inverting input at pin 10. RF1 (9 k&Omega;) feeds the output at pin 8 back to
-          the inverting input at pin 9, and RG1 (1 k&Omega;) connects that input to ground. The resulting gain is
-          <strong>K = 1 + RF1 / RG1 = 10</strong>, or 20 dB. This raises the pickup signal before filtering
-          and gives the RC network a low-impedance drive. Large input signals can still clip if the amplified
-          voltage approaches the op-amp's output limits.</p>
+        <p>RF1 (9 k&Omega;) and RG1 (1 k&Omega;) set the non-inverting input stage's gain:
+          <strong>K = 1 + RF1 / RG1 = 10</strong>, or 20 dB. This amplifies the pickup signal and provides
+          a low-impedance drive for the filter.</p>
 
         <h3>3. Twin-T network: setting the 196 Hz notch</h3>
-        <p>The two parallel T-shaped paths cancel each other near the notch frequency. The resistive path
-          uses R1 and the series combination R2a1 + R2b1 (3.3 k&Omega; + 470 &Omega;), with C3a1 and C3b1
-          connected in parallel at its midpoint. The capacitive path uses C1 and C2 in series, with R3
-          at its midpoint. All four capacitors are 0.22 &micro;F, so the parallel pair provides 0.44 &micro;F.</p>
-        <p>For a balanced Twin-T, the two series resistances are R, the midpoint resistance is R/2,
-          the series capacitors are C, and the midpoint capacitance is 2C. Its ideal center frequency is
-          <strong>f<sub>0</sub> = 1 / (2&pi;RC)</strong>. Using R &asymp; 3.69 k&Omega; and C = 0.22 &micro;F
-          gives about 196 Hz. R1 and R3 are adjustable resistors, shown at 3.612 k&Omega; and 1.8455 k&Omega;
-          in the schematic. Because the displayed resistor values are not perfectly balanced, the formula
-          is a design estimate; component matching and adjustment determine the actual notch depth and location.</p>
+        <p>The parallel RC paths cancel near the notch frequency. One uses R1 and R2a1 + R2b1,
+          with C3a1 and C3b1 forming a 0.44 &micro;F midpoint branch. The other uses two 0.22 &micro;F
+          capacitors, C1 and C2, with R3 at their midpoint.</p>
+        <p>A balanced Twin-T uses R, R/2, C, and 2C ratios, with
+          <strong>f<sub>0</sub> = 1 / (2&pi;RC)</strong>. R &asymp; 3.69 k&Omega; and C = 0.22 &micro;F
+          give about 196 Hz. R1 and R3 allow tuning; component matching determines the actual notch depth
+          and frequency.</p>
 
         <h3>4. Active feedback: keeping the notch narrow</h3>
-        <p>The section at pins 3, 2, and 1 is a voltage follower that buffers the filter output.
-          RQ1 (470 &Omega;) and RQ2 (68 k&Omega;) take a fraction of that output, and the follower at pins
-          5, 6, and 7 drives the shared reference of the two T networks. This positive feedback raises
-          the quality factor Q, making the rejected band narrower. For the ideal balanced circuit,
+        <p>An output follower and a feedback follower isolate the RC network. RQ1 (470 &Omega;) and
+          RQ2 (68 k&Omega;) return part of the output to its reference node, increasing Q.
+          For the ideal balanced circuit,
           <strong>&beta; = RQ2 / (RQ1 + RQ2) &asymp; 0.993</strong> and
           <strong>Q = 1 / [4(1 &minus; &beta;)] &asymp; 36</strong>. That corresponds to an approximate
-          5.4 Hz bandwidth at 196 Hz. These are nominal calculations; resistor and capacitor mismatch,
-          op-amp behavior, and loading affect the measured response.</p>
+          5.4 Hz bandwidth at 196 Hz; tolerances and loading affect the measured response.</p>
 
-        <h3>5. Output coupling and measured results</h3>
-        <p>Cout2 (10 &micro;F) AC-couples the buffered signal to OUT3, blocking DC from reaching the next
-          audio stage. Together with the connected equipment's input resistance, it also sets a low-frequency
-          high-pass corner. IN3 and OUT3 each use pin 2 as the ground return. The fourth LM324 section
-          (pins 12&ndash;14) is marked unused in this drawing; KiCad PWR_FLAG symbols are electrical-rule-check
-          markers, so they are not physical BOM components.</p>
-        <p>The final measured notch was approximately <strong>191 Hz</strong>, about 2.6% below the 196 Hz
-          target. This is consistent with sensitivity to RC tolerances and tuning. A frequency sweep is
-          needed to verify both the notch depth and attenuation at neighboring notes; the measured center
-          frequency alone does not establish that the 20 dB rejection target was met.</p>
+        <h3>5. Output coupling</h3>
+        <p>Cout2 (10 &micro;F) blocks DC at OUT3 and forms a high-pass corner with the next stage's input
+          resistance. IN3 and OUT3 share ground. The fourth LM324 section is unused.</p>
         <p>Design references:
           <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad8244.pdf#page=17" target="_blank" rel="noopener noreferrer">Analog Devices active Twin-T example</a>
           and <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/TC7660-Data-Sheet-DS20001465.pdf" target="_blank" rel="noopener noreferrer">Microchip TC7660 datasheet</a>.</p>
       </div>
+      </details>
 
       <h2 class="gallery-title">Printed-Circuit-Board (PCB) Layout</h2>
 
@@ -167,12 +217,8 @@
       </div>
 
       <p class="lead">
-        I hand-soldered all PCB components, including the aviation plug, switch, and LED connections. Simultaneously, I
-        fabricated the guitar by cutting the cigar box for the pickup, installing the bridges, and tuning the strings.
-        Before putting everything together, I spent some time on testing and debugging my PCB. Once an accurate output
-        was confirmed, I completed assembly by soldering the final connections between the aviation plug, output jack,
-        pickup, and the PCB.
-
+        I developed the KiCad PCB from the course reference layout, integrating surface-mount components,
+        tuning resistors, connectors, and mounting holes.
       </p>
 
       <h2 class="gallery-title">Guitar and Electrical Component Assembly</h2>
@@ -184,34 +230,41 @@
       </div>
 
       <p class="lead">
-        I hand-soldered the PCB components, aviation connector, switch, LED, and audio
-        connections before assembling the complete system. After installing the pickup,
-        bridges, and strings, I tested the electronics independently to verify the
-        output signal before completing the final wiring between the pickup, output
-        jack, and PCB.
+        I hand-soldered the PCB and wired the switch, LED, aviation connector, and audio connections.
+        After testing the board, I connected it to the pickup and output jack and completed the guitar assembly.
       </p>
     </section>
     <section class="process-section">
-      <h2 class="gallery-title">Final Electrical Testing</h2>
+      <h2 class="gallery-title">Bench Testing and Debugging</h2>
 
-      <p class="lead">
-        I encountered significant issues during the final testing phase that required extensive debugging. Initially,
-        the LED failed to light up,
-        so I used a multimeter to troubleshoot voltages and connections. I discovered that the LED resistor was not
-        connected to the V+ plane,
-        so I soldered a jumper wire from the battery source to the resistor to fix it. Afterwards, I found that the
-        first gain stage output was
-        non-functional and noisy due to an imbalance between the voltage rails. The negative rail measured only -3.4V
-        compared to +8.6V on the
-        positive rail. Replacing the charge pump did not help, so I spent more time debugging the circuit by checking
-        the output at each gain/filter
-        stage. The problem was the feedback resistors and capacitors, so I resoldered all of them to ensure better
-        connectivity. This resolved the
-        power difference issue. Once the output signal was clean, I measured the notch filter frequency. It turned out
-        to be about 191 Hz instead
-        of the target 196 Hz. This slight deviation is likely caused by standard component tolerances in the capacitors
-        or other poor connections.
-      </p>
+      <div class="circuit-copy">
+        <h3>Restoring the power indicator</h3>
+        <p>I traced the unlit LED to a missing V+ connection at its series resistor and repaired it
+          with a jumper wire.</p>
+        <h3>Isolating a noisy amplifier stage</h3>
+        <p>With a noisy output and rails at <strong>+8.6 V / &minus;3.4 V</strong>, I checked each gain and
+          filter stage. Replacing the charge pump did not help; re-soldering the feedback resistors and
+          capacitors resolved the rail imbalance and restored a clean signal.</p>
+        <h3>Comparing the result with the design</h3>
+        <p>The measured notch was <strong>191 Hz</strong>, 2.6% below the target and within about 1 Hz
+          of the nominal RC prediction. The test used a 100 mV peak-to-peak sine wave with zero DC offset.</p>
+      </div>
+      <div class="pcb-views test-views" aria-label="Electrical test evidence from the project report">
+        <figure>
+          <img src="icons_images/Guitar/Test_Oscilloscope.jpg" alt="Oscilloscope displaying two circuit waveforms with channel scales of 50 mV and 500 mV per division" loading="lazy" decoding="async" width="2048" height="1578">
+          <figcaption>Bench waveforms; the channels use different voltage scales.</figcaption>
+        </figure>
+        <figure>
+          <img src="icons_images/Guitar/Test_SignalGenerator.jpg" alt="Function generator set to a 191 Hz sine wave, 100 mV peak-to-peak, and zero volt offset" loading="lazy" decoding="async" width="2048" height="1225">
+          <figcaption>Signal-generator settings during the 191 Hz test.</figcaption>
+        </figure>
+      </div>
+      <div class="circuit-copy">
+        <p><strong>Next steps:</strong> Tune toward 196 Hz and measure gain, notch depth, and bandwidth
+          with a frequency sweep. The &ge;20 dB rejection requirement remains unverified.</p>
+        <p><strong>Takeaway:</strong> I learned to isolate faults through supply and stage measurements,
+          then compare the hardware response with component calculations.</p>
+      </div>
 
     </section>
     <section id="bom" class="bom-section">
